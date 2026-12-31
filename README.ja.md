@@ -20,6 +20,14 @@ RTX 5090 で端末と API からの推論を確認しました。RTX 20、30、4
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## Linux x86-64 へのインストール
+
+[バイナリの使用許諾契約](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md)に同意する場合にのみ、次のコマンドを実行してください。`sudo` を使わずに安定版の Inferer v1 と 2 つのクライアントをまとめてインストールします。コマンドは `~/.local/bin` に配置されます。モデルの重みは含まれません。[MIT ライセンスの CLI](https://github.com/lastremix/binarius-cli) を単独でインストールすることもできます。
+
+```sh
+curl -fsSL https://binarius.ai/install.sh | sh
+```
+
 ## 生成速度 · Qwen4-35B-A3B
 
 <details open>

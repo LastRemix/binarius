@@ -22,6 +22,14 @@ I verified CLI and API inference on an RTX 5090. The build also contains code fo
 
 This Linux x86-64 build targets NVIDIA Blackwell sm_120a. Keep the bin and lib directories together. See the [local guide](LEEME.md) for Native, Translate, Constellation, model-specific options and limitations.
 
+## Install on Linux x86-64
+
+Run this command only if you accept the [binary agreement](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md). It installs the stable release of Inferer v1 and both clients together without `sudo`. Commands go in `~/.local/bin`. Model weights are excluded. You can also install the [MIT CLI](https://github.com/lastremix/binarius-cli) separately.
+
+```sh
+curl -fsSL https://binarius.ai/install.sh | sh
+```
+
 ## Generation speed · Qwen4-35B-A3B
 
 <details open>

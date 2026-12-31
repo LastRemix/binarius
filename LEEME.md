@@ -26,6 +26,14 @@ Linux x86_64 · NVIDIA Blackwell sm_120a · Referencia Ubuntu 26.10 y RTX 5090
 
 Esta compilación de Free reúne dos clientes independientes y cinco ejecutables de motor en `bin/`. Mantené las carpetas bin y lib juntas y no copies los pesos en esa carpeta. El controlador NVIDIA y las bibliotecas de sistema indicadas en [dependencias](docs/dependencies.txt) deben estar disponibles. CUDA Runtime se enlaza de forma estática. La entrega no incluye pesos, borradores ni conversor.
 
+## Instalación en Linux x86-64
+
+Ejecutá esta orden solo si aceptás el [acuerdo binario](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md). Instala la versión estable de Inferer v1 junto con sus dos clientes sin usar `sudo`. Los comandos quedan en `~/.local/bin`. No incluye pesos. También podés instalar la [CLI MIT](https://github.com/lastremix/binarius-cli) por separado.
+
+```sh
+curl -fsSL https://binarius.ai/install.sh | sh
+```
+
 ## Velocidad de generación · Qwen4-35B-A3B
 
 <details open>

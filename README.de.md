@@ -20,6 +20,14 @@ Ich habe die Inferenz über CLI und API auf einer RTX 5090 geprüft. Code für R
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## Installation unter Linux x86-64
+
+Führe diesen Befehl nur aus, wenn du die [Lizenzbedingungen für die Binärdateien](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md) akzeptierst. Er installiert die stabile Version von Inferer v1 und beide Clients gemeinsam ohne `sudo`. Die Befehle liegen in `~/.local/bin`. Modellgewichte sind nicht enthalten. Du kannst die [CLI unter MIT-Lizenz](https://github.com/lastremix/binarius-cli) auch separat installieren.
+
+```sh
+curl -fsSL https://binarius.ai/install.sh | sh
+```
+
 ## Generierungsgeschwindigkeit · Qwen4-35B-A3B
 
 <details open>

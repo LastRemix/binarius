@@ -20,6 +20,14 @@
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## 在 Linux x86-64 上安装
+
+仅在同意[二进制软件许可协议](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md)后运行以下命令。该命令会同时安装 Inferer v1 稳定版和两个客户端，无需使用 `sudo`。命令安装在 `~/.local/bin` 目录中，不包含模型权重。也可以单独安装[采用 MIT 许可证的 CLI](https://github.com/lastremix/binarius-cli)。
+
+```sh
+curl -fsSL https://binarius.ai/install.sh | sh
+```
+
 ## 生成速度 · Qwen4-35B-A3B
 
 <details open>

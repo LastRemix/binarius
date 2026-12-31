@@ -20,6 +20,14 @@ J’ai vérifié l’inférence en ligne de commande et via l’API sur une RTX 
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## Installation sous Linux x86-64
+
+Exécutez cette commande uniquement si vous acceptez les [conditions de licence des binaires](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md). Elle installe la version stable d’Inferer v1 et ses deux clients sans `sudo`. Les commandes sont placées dans `~/.local/bin`. Les poids des modèles sont exclus. Vous pouvez aussi installer séparément la [CLI sous licence MIT](https://github.com/lastremix/binarius-cli).
+
+```sh
+curl -fsSL https://binarius.ai/install.sh | sh
+```
+
 ## Vitesse de génération · Qwen4-35B-A3B
 
 <details open>

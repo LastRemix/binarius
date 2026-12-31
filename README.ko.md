@@ -20,6 +20,14 @@ RTX 5090에서 명령줄과 API를 통한 추론을 확인했습니다. RTX 20, 
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## Linux x86-64에 설치
+
+[바이너리 라이선스 계약](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md)에 동의하는 경우에만 다음 명령을 실행하세요. `sudo` 없이 Inferer v1 안정 버전과 두 클라이언트를 함께 설치합니다. 명령어는 `~/.local/bin`에 설치됩니다. 모델 가중치는 포함되지 않습니다. [MIT 라이선스 CLI](https://github.com/lastremix/binarius-cli)만 따로 설치할 수도 있습니다.
+
+```sh
+curl -fsSL https://binarius.ai/install.sh | sh
+```
+
 ## 생성 속도 · Qwen4-35B-A3B
 
 <details open>

@@ -20,6 +20,14 @@ Komut satırı ve API üzerinden çıkarımı RTX 5090 üzerinde doğruladım. R
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## Linux x86-64 üzerinde kurulum
+
+Bu komutu yalnızca [ikili dosyaların lisans sözleşmesini](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md) kabul ediyorsanız çalıştırın. Komut, Inferer v1’in kararlı sürümünü iki istemcisiyle birlikte `sudo` kullanmadan kurar. Komutlar `~/.local/bin` dizinine yerleştirilir. Model ağırlıkları pakete dahil değildir. [MIT lisanslı CLI](https://github.com/lastremix/binarius-cli) aracını ayrı olarak da kurabilirsiniz.
+
+```sh
+curl -fsSL https://binarius.ai/install.sh | sh
+```
+
 ## Üretim hızı · Qwen4-35B-A3B
 
 <details open>

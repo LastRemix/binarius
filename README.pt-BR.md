@@ -20,6 +20,14 @@ Verifiquei a inferência pela linha de comando e pela API em uma RTX 5090. O pac
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## Instalação no Linux x86-64
+
+Execute este comando somente se aceitar o [contrato de licença dos binários](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md). Ele instala a versão estável do Inferer v1 junto com os dois clientes, sem usar `sudo`. Os comandos ficam em `~/.local/bin`. Os pesos dos modelos não estão incluídos. Você também pode instalar a [CLI com licença MIT](https://github.com/lastremix/binarius-cli) separadamente.
+
+```sh
+curl -fsSL https://binarius.ai/install.sh | sh
+```
+
 ## Velocidade de geração · Qwen4-35B-A3B
 
 <details open>

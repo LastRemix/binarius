@@ -8,7 +8,7 @@
   <a href="#local-startup"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
-<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ Star Binarius on GitHub</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Join our Discord</a></p>
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ Star Binarius on GitHub</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Join our Discord</a> &nbsp; · &nbsp; <a href="https://binarius.ai/docs/">Docs EN</a> / <a href="https://binarius.ai/docs/es/">ES</a></p>
 
 <p align="center">
 <a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
@@ -40,7 +40,7 @@ This Linux x86-64 build targets NVIDIA Blackwell sm_120a. Keep the bin and lib d
 ## [Engine usage plans](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — Noncommercial personal, educational and research use. Businesses may evaluate the engine internally outside production, without providing services to third parties.
-- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Monthly contributions are voluntary. You keep the same permissions and features as Free. Technical support is not guaranteed.
+- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Monthly contributions are voluntary. You keep the same permissions and features as Free. Technical support is not guaranteed. Coming soon. We’ll offer a Discord role and early access to experimental builds in a private channel. Membership isn’t open yet.
 - **[ENTERPRISE · Contact us](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — A separate agreement is required before using the engine in commercial production or providing services to third parties.
 
 ## Install on Linux x86-64

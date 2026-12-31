@@ -8,7 +8,7 @@
   <a href="#helyi-indítás"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
-<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ Csillagozd meg a Binariust a GitHubon</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Csatlakozz a Discordhoz</a></p>
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ Csillagozd meg a Binariust a GitHubon</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Csatlakozz a Discordhoz</a> &nbsp; · &nbsp; <a href="https://binarius.ai/docs/">Docs EN</a> / <a href="https://binarius.ai/docs/es/">ES</a></p>
 
 <p align="center">
 <a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
@@ -38,7 +38,7 @@ Az inferenciát parancssorból és API-n keresztül RTX 5090 kártyán ellenőri
 ## [A motor használati csomagjai](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — Nem kereskedelmi célú személyes, oktatási és kutatási használat, valamint belső vállalati tesztelés éles üzem és harmadik félnek nyújtott szolgáltatás nélkül.
-- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — A havi hozzájárulás önkéntes. A jogosultságok és a funkciók megegyeznek a Free csomagéival. A műszaki támogatás nem garantált.
+- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — A havi hozzájárulás önkéntes. A jogosultságok és a funkciók megegyeznek a Free csomagéival. A műszaki támogatás nem garantált. Hamarosan Discord-szerepkört és privát csatornán korai hozzáférést kínálunk a kísérleti verziókhoz. A jelentkezés még nem indult el.
 - **[ENTERPRISE · Lépjen kapcsolatba velünk](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — A motor üzleti célú éles használatához vagy harmadik félnek nyújtott szolgáltatásokhoz előzetesen külön megállapodást kell kötni.
 
 ## Telepítés Linux x86-64 rendszeren

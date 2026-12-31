@@ -8,7 +8,7 @@
   <a href="#início-local"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
-<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ Dê uma estrela no GitHub</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Entre no nosso Discord</a></p>
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ Dê uma estrela no GitHub</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Entre no nosso Discord</a> &nbsp; · &nbsp; <a href="https://binarius.ai/docs/">Docs EN</a> / <a href="https://binarius.ai/docs/es/">ES</a></p>
 
 <p align="center">
 <a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
@@ -38,7 +38,7 @@ Verifiquei a inferência pela linha de comando e pela API em uma RTX 5090. O pac
 ## [Planos de uso do motor](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — Uso pessoal, educacional e de pesquisa sem fins comerciais. Empresas podem avaliar o motor internamente, fora de produção e sem prestar serviços a terceiros.
-- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — A contribuição mensal é voluntária. Você mantém as mesmas permissões e funcionalidades do Free, sem garantia de suporte técnico.
+- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — A contribuição mensal é voluntária. Você mantém as mesmas permissões e funcionalidades do Free, sem garantia de suporte técnico. Em breve, vamos oferecer um cargo no Discord e acesso antecipado a versões experimentais em um canal privado. As inscrições ainda não estão abertas.
 - **[ENTERPRISE · Fale conosco](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — É preciso firmar um acordo separado antes de usar o motor em produção comercial ou prestar serviços a terceiros.
 
 ## Instalação no Linux x86-64

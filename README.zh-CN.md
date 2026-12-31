@@ -8,7 +8,7 @@
   <a href="#本地启动"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
-<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ 在 GitHub 上点星</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">加入 Discord</a></p>
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ 在 GitHub 上点星</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">加入 Discord</a> &nbsp; · &nbsp; <a href="https://binarius.ai/docs/">Docs EN</a> / <a href="https://binarius.ai/docs/es/">ES</a></p>
 
 <p align="center">
 <a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
@@ -38,7 +38,7 @@
 ## [引擎使用方案](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — 可用于非商业性质的个人使用、教学和研究。企业可在非生产环境中进行内部评估，评估期间不得向第三方提供服务。
-- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — 每月可自愿提供资金支持。使用权限和功能与 Free 相同，不保证提供技术支持。
+- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — 每月可自愿提供资金支持。使用权限和功能与 Free 相同，不保证提供技术支持。 我们将推出 Discord 专属身份组，并通过私密频道提供实验版本的抢先体验。暂未开放加入。
 - **[ENTERPRISE · 联系我们](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — 如需将引擎用于商业生产环境，或通过引擎向第三方提供服务，须事先另行签订协议。
 
 ## 在 Linux x86-64 上安装

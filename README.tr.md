@@ -8,7 +8,7 @@
   <a href="#yerel-başlatma"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
-<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ GitHub’da yıldız verin</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Discord’a katılın</a></p>
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ GitHub’da yıldız verin</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Discord’a katılın</a> &nbsp; · &nbsp; <a href="https://binarius.ai/docs/">Docs EN</a> / <a href="https://binarius.ai/docs/es/">ES</a></p>
 
 <p align="center">
 <a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
@@ -38,7 +38,7 @@ Komut satırı ve API üzerinden çıkarımı RTX 5090 üzerinde doğruladım. R
 ## [Motor kullanım planları](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — Ticari olmayan kişisel kullanım, eğitim ve araştırma için uygundur. Şirketler üretime geçmeden ve üçüncü taraflara hizmet sunmadan motoru kendi bünyelerinde değerlendirebilir.
-- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Aylık katkı isteğe bağlıdır. Kullanım hakları ve sunulan özellikler Free ile aynıdır. Teknik destek garantisi verilmez.
+- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Aylık katkı isteğe bağlıdır. Kullanım hakları ve sunulan özellikler Free ile aynıdır. Teknik destek garantisi verilmez. Yakında bir Discord rolü ve özel bir kanalda deneysel sürümlere erken erişim sunacağız. Üyelik başvuruları henüz açılmadı.
 - **[ENTERPRISE · Bize ulaşın](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — Motoru ticari amaçla üretim ortamında kullanmak veya üçüncü taraflara hizmet sunmak için önceden ayrı bir sözleşme yapmak gerekir.
 
 ## Linux x86-64 üzerinde kurulum

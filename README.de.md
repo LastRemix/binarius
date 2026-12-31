@@ -8,7 +8,7 @@
   <a href="#lokaler-start"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
-<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ Gib Binarius auf GitHub einen Stern</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Tritt unserem Discord bei</a></p>
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ Gib Binarius auf GitHub einen Stern</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Tritt unserem Discord bei</a> &nbsp; · &nbsp; <a href="https://binarius.ai/docs/">Docs EN</a> / <a href="https://binarius.ai/docs/es/">ES</a></p>
 
 <p align="center">
 <a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
@@ -38,7 +38,7 @@ Ich habe die Inferenz über CLI und API auf einer RTX 5090 geprüft. Code für R
 ## [Nutzungspläne für die Engine](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — Persönliche Nutzung, Bildung und Forschung zu nichtkommerziellen Zwecken. Unternehmen dürfen die Engine intern testen, ohne Produktivbetrieb oder Dienste für Dritte.
-- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Der monatliche Beitrag ist freiwillig. Rechte und Funktionen bleiben wie bei Free. Technischer Support ist nicht garantiert.
+- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Der monatliche Beitrag ist freiwillig. Rechte und Funktionen bleiben wie bei Free. Technischer Support ist nicht garantiert. Demnächst bieten wir eine Discord-Rolle und Vorabzugang zu experimentellen Versionen in einem privaten Kanal an. Die Anmeldung ist noch nicht möglich.
 - **[ENTERPRISE · Kontakt aufnehmen](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — Für den kommerziellen Produktivbetrieb der Engine oder die Erbringung von Diensten für Dritte ist vorab eine gesonderte Vereinbarung erforderlich.
 
 ## Installation unter Linux x86-64

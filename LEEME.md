@@ -8,7 +8,7 @@
   <a href="#arranque-local"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
-<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ Dejá una estrella en GitHub</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Sumate a Discord</a></p>
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ Dejá una estrella en GitHub</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Sumate a Discord</a> &nbsp; · &nbsp; <a href="https://binarius.ai/docs/">Docs EN</a> / <a href="https://binarius.ai/docs/es/">ES</a></p>
 
 <p align="center">
 <a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
@@ -44,7 +44,7 @@ Esta compilación de Free reúne dos clientes independientes y cinco ejecutables
 ## [Planes de uso del motor](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — Uso personal, educativo y de investigación sin fines comerciales. Las empresas pueden evaluarlo internamente sin usarlo en producción ni prestar servicios a terceros.
-- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — El aporte mensual es voluntario. Conservás los mismos permisos y funciones que en Free, sin garantía de soporte técnico.
+- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — El aporte mensual es voluntario. Conservás los mismos permisos y funciones que en Free, sin garantía de soporte técnico. Próximamente. Vamos a ofrecer un rol en Discord y acceso anticipado a versiones experimentales en un canal privado. La inscripción todavía está cerrada.
 - **[ENTERPRISE · Contactanos](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — Necesitás un acuerdo previo y separado para usar el motor en producción comercial o prestar servicios a terceros.
 
 ## Instalación en Linux x86-64

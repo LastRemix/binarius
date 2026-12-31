@@ -31,16 +31,16 @@ Binarius 896.3 · Control 715.8 tok/s · [İki ölçümü de gör](https://binar
 
 </details>
 
-<details>
-<summary>2026-12-20 · 200 JSON nesnesi · Binarius ve Basalt 0.8.0 · Farklı paketler</summary>
+Tek RTX 5090 üzerinde görev başına iki çalıştırmanın ortalaması, 14.12.2026. Farklı model paketleri, ön sürüm. [Sonuçları karşılaştır](https://binarius.ai/benchmarks/?set=14&workload=prose)
 
-[![Binarius 1393.8 · Basalt 1319.3 tok/s](docs/assets/json-20.svg)](https://binarius.ai/benchmarks/?set=20&workload=struct)
+<details open>
+<summary>Düzyazı · 1200 tokens · Binarius +82.1% vs Strata Ultra</summary>
 
-Binarius 1393.8 · Basalt 1319.3 tok/s · [İki ölçümü de gör](https://binarius.ai/benchmarks/?set=20&workload=struct)
+[![Düzyazı · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
+
+Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
 
 </details>
-
-Tek RTX 5090 üzerinde görev başına iki çalıştırmanın ortalaması, 14.12.2026. Farklı model paketleri, ön sürüm. [Sonuçları karşılaştır](https://binarius.ai/benchmarks/?set=14)
 
 <details>
 <summary>Sohbet · 1200 tokens</summary>
@@ -57,15 +57,6 @@ Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
 [![Yapılandırılmış çıktı · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)
 
 Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s
-
-</details>
-
-<details>
-<summary>Düzyazı · 1200 tokens</summary>
-
-[![Düzyazı · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
-
-Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
 
 </details>
 

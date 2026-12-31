@@ -33,16 +33,16 @@ Binarius 896.3 · Control 715.8 tok/s · [View both runs](https://binarius.ai/be
 
 </details>
 
-<details>
-<summary>2026-12-20 · 200 JSON objects · Binarius vs Basalt 0.8.0 · Different packages</summary>
+Mean of two runs per workload on one RTX 5090, 14 Dec 2026. Different model packages. Pre-release engine. [Compare runs](https://binarius.ai/benchmarks/?set=14&workload=prose)
 
-[![Binarius 1393.8 · Basalt 1319.3 tok/s](docs/assets/json-20.svg)](https://binarius.ai/benchmarks/?set=20&workload=struct)
+<details open>
+<summary>Prose · 1200 tokens · Binarius +82.1% vs Strata Ultra</summary>
 
-Binarius 1393.8 · Basalt 1319.3 tok/s · [View both runs](https://binarius.ai/benchmarks/?set=20&workload=struct)
+[![Prose · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
+
+Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
 
 </details>
-
-Mean of two runs per workload on one RTX 5090, 14 Dec 2026. Different model packages. Pre-release engine. [Compare runs](https://binarius.ai/benchmarks/?set=14)
 
 <details>
 <summary>Conversation · 1200 tokens</summary>
@@ -59,15 +59,6 @@ Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
 [![Structured output · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)
 
 Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s
-
-</details>
-
-<details>
-<summary>Prose · 1200 tokens</summary>
-
-[![Prose · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
-
-Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
 
 </details>
 

@@ -31,16 +31,16 @@ Binarius 896.3 · Control 715.8 tok/s · [両方の測定を見る](https://bina
 
 </details>
 
-<details>
-<summary>2026-12-20 · JSON オブジェクト 200 件 · Binarius と Basalt 0.8.0 · 異なるパッケージ</summary>
+RTX 5090 1枚で各タスクを2回実行した平均値（2026年12月14日）。モデルパッケージは異なります。リリース前の測定です。 [各回の結果を比較](https://binarius.ai/benchmarks/?set=14&workload=prose)
 
-[![Binarius 1393.8 · Basalt 1319.3 tok/s](docs/assets/json-20.svg)](https://binarius.ai/benchmarks/?set=20&workload=struct)
+<details open>
+<summary>散文 · 1200 tokens · Binarius +82.1% vs Strata Ultra</summary>
 
-Binarius 1393.8 · Basalt 1319.3 tok/s · [両方の測定を見る](https://binarius.ai/benchmarks/?set=20&workload=struct)
+[![散文 · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
+
+Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
 
 </details>
-
-RTX 5090 1枚で各タスクを2回実行した平均値（2026年12月14日）。モデルパッケージは異なります。リリース前の測定です。 [各回の結果を比較](https://binarius.ai/benchmarks/?set=14)
 
 <details>
 <summary>会話 · 1200 tokens</summary>
@@ -57,15 +57,6 @@ Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
 [![構造化出力 · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)
 
 Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s
-
-</details>
-
-<details>
-<summary>散文 · 1200 tokens</summary>
-
-[![散文 · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
-
-Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
 
 </details>
 

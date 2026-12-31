@@ -22,7 +22,25 @@ Ich habe die Inferenz über CLI und API auf einer RTX 5090 geprüft. Code für R
 
 ## Generierungsgeschwindigkeit · Qwen4-35B-A3B
 
-Mittelwert aus zwei Läufen pro Aufgabe auf einer RTX 5090, 14.12.2026. Verschiedene Modellpakete. Vorabversion. [Läufe vergleichen](https://binarius.ai/benchmarks/)
+<details open>
+<summary>2026-12-19 · 200 JSON-Objekte · Zwei experimentelle Binarius-Versionen</summary>
+
+[![Binarius 896.3 · Control 715.8 tok/s](docs/assets/json-19.svg)](https://binarius.ai/benchmarks/?set=19&workload=struct)
+
+Binarius 896.3 · Control 715.8 tok/s · [Beide Läufe anzeigen](https://binarius.ai/benchmarks/?set=19&workload=struct)
+
+</details>
+
+<details>
+<summary>2026-12-20 · 200 JSON-Objekte · Binarius und Basalt 0.8.0 · Verschiedene Pakete</summary>
+
+[![Binarius 1393.8 · Basalt 1319.3 tok/s](docs/assets/json-20.svg)](https://binarius.ai/benchmarks/?set=20&workload=struct)
+
+Binarius 1393.8 · Basalt 1319.3 tok/s · [Beide Läufe anzeigen](https://binarius.ai/benchmarks/?set=20&workload=struct)
+
+</details>
+
+Mittelwert aus zwei Läufen pro Aufgabe auf einer RTX 5090, 14.12.2026. Verschiedene Modellpakete. Vorabversion. [Läufe vergleichen](https://binarius.ai/benchmarks/?set=14)
 
 <details>
 <summary>Dialog · 1200 tokens</summary>
@@ -33,7 +51,7 @@ Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
 
 </details>
 
-<details open>
+<details>
 <summary>Strukturierte Ausgabe · 8192 tokens</summary>
 
 [![Strukturierte Ausgabe · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)

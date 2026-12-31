@@ -22,7 +22,25 @@ RTX 5090에서 명령줄과 API를 통한 추론을 확인했습니다. RTX 20, 
 
 ## 생성 속도 · Qwen4-35B-A3B
 
-RTX 5090 한 장으로 각 작업을 두 번 실행한 평균값입니다. 2026년 12월 14일 출시 전 버전에서 서로 다른 모델 패키지를 사용했습니다. [실행 결과 비교](https://binarius.ai/benchmarks/)
+<details open>
+<summary>2026-12-19 · JSON 객체 200개 · Binarius 실험 버전 두 개 비교</summary>
+
+[![Binarius 896.3 · Control 715.8 tok/s](docs/assets/json-19.svg)](https://binarius.ai/benchmarks/?set=19&workload=struct)
+
+Binarius 896.3 · Control 715.8 tok/s · [두 측정 결과 보기](https://binarius.ai/benchmarks/?set=19&workload=struct)
+
+</details>
+
+<details>
+<summary>2026-12-20 · JSON 객체 200개 · Binarius와 Basalt 0.8.0 · 서로 다른 패키지</summary>
+
+[![Binarius 1393.8 · Basalt 1319.3 tok/s](docs/assets/json-20.svg)](https://binarius.ai/benchmarks/?set=20&workload=struct)
+
+Binarius 1393.8 · Basalt 1319.3 tok/s · [두 측정 결과 보기](https://binarius.ai/benchmarks/?set=20&workload=struct)
+
+</details>
+
+RTX 5090 한 장으로 각 작업을 두 번 실행한 평균값입니다. 2026년 12월 14일 출시 전 버전에서 서로 다른 모델 패키지를 사용했습니다. [실행 결과 비교](https://binarius.ai/benchmarks/?set=14)
 
 <details>
 <summary>대화 · 1200 tokens</summary>
@@ -33,7 +51,7 @@ Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
 
 </details>
 
-<details open>
+<details>
 <summary>구조화된 출력 · 8192 tokens</summary>
 
 [![구조화된 출력 · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)

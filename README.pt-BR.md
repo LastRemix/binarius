@@ -22,7 +22,25 @@ Verifiquei a inferência pela linha de comando e pela API em uma RTX 5090. O pac
 
 ## Velocidade de geração · Qwen4-35B-A3B
 
-Média de duas execuções por tarefa em uma RTX 5090, 14/12/2026. Pacotes diferentes. Versão preliminar. [Comparar execuções](https://binarius.ai/benchmarks/)
+<details open>
+<summary>2026-12-19 · 200 objetos JSON · Duas versões experimentais do Binarius</summary>
+
+[![Binarius 896.3 · Control 715.8 tok/s](docs/assets/json-19.svg)](https://binarius.ai/benchmarks/?set=19&workload=struct)
+
+Binarius 896.3 · Control 715.8 tok/s · [Ver as duas execuções](https://binarius.ai/benchmarks/?set=19&workload=struct)
+
+</details>
+
+<details>
+<summary>2026-12-20 · 200 objetos JSON · Binarius e Basalt 0.8.0 · Pacotes diferentes</summary>
+
+[![Binarius 1393.8 · Basalt 1319.3 tok/s](docs/assets/json-20.svg)](https://binarius.ai/benchmarks/?set=20&workload=struct)
+
+Binarius 1393.8 · Basalt 1319.3 tok/s · [Ver as duas execuções](https://binarius.ai/benchmarks/?set=20&workload=struct)
+
+</details>
+
+Média de duas execuções por tarefa em uma RTX 5090, 14/12/2026. Pacotes diferentes. Versão preliminar. [Comparar execuções](https://binarius.ai/benchmarks/?set=14)
 
 <details>
 <summary>Conversa · 1200 tokens</summary>
@@ -33,7 +51,7 @@ Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
 
 </details>
 
-<details open>
+<details>
 <summary>Saída estruturada · 8192 tokens</summary>
 
 [![Saída estruturada · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)

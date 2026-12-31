@@ -22,7 +22,25 @@ Komut satırı ve API üzerinden çıkarımı RTX 5090 üzerinde doğruladım. R
 
 ## Üretim hızı · Qwen4-35B-A3B
 
-Tek RTX 5090 üzerinde görev başına iki çalıştırmanın ortalaması, 14.12.2026. Farklı model paketleri, ön sürüm. [Sonuçları karşılaştır](https://binarius.ai/benchmarks/)
+<details open>
+<summary>2026-12-19 · 200 JSON nesnesi · İki deneysel Binarius sürümü</summary>
+
+[![Binarius 896.3 · Control 715.8 tok/s](docs/assets/json-19.svg)](https://binarius.ai/benchmarks/?set=19&workload=struct)
+
+Binarius 896.3 · Control 715.8 tok/s · [İki ölçümü de gör](https://binarius.ai/benchmarks/?set=19&workload=struct)
+
+</details>
+
+<details>
+<summary>2026-12-20 · 200 JSON nesnesi · Binarius ve Basalt 0.8.0 · Farklı paketler</summary>
+
+[![Binarius 1393.8 · Basalt 1319.3 tok/s](docs/assets/json-20.svg)](https://binarius.ai/benchmarks/?set=20&workload=struct)
+
+Binarius 1393.8 · Basalt 1319.3 tok/s · [İki ölçümü de gör](https://binarius.ai/benchmarks/?set=20&workload=struct)
+
+</details>
+
+Tek RTX 5090 üzerinde görev başına iki çalıştırmanın ortalaması, 14.12.2026. Farklı model paketleri, ön sürüm. [Sonuçları karşılaştır](https://binarius.ai/benchmarks/?set=14)
 
 <details>
 <summary>Sohbet · 1200 tokens</summary>
@@ -33,7 +51,7 @@ Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
 
 </details>
 
-<details open>
+<details>
 <summary>Yapılandırılmış çıktı · 8192 tokens</summary>
 
 [![Yapılandırılmış çıktı · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)

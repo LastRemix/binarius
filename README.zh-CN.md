@@ -1,3 +1,13 @@
+<p align="center"><img src="docs/assets/cover.svg" width="100%" alt="Binarius Inferer v1"></p>
+
+<p align="center">
+  <a href="https://github.com/LastRemix/binarius/releases/tag/v1"><img height="28" alt="Release v1" src="docs/assets/badge-v1.svg"></a>
+  <a href="docs/dependencies.txt"><img height="28" alt="Linux x64" src="docs/assets/badge-linux.svg"></a>
+  <a href="#本地启动"><img height="28" alt="API Chat" src="docs/assets/badge-api.svg"></a>
+  <a href="notices/CUDA-EULA.txt"><img height="28" alt="NVIDIA CUDA" src="docs/assets/badge-cuda.svg"></a>
+  <a href="#本地启动"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
+</p>
+
 # Binarius Inferer v1 · 在 Linux 上进行本地 LLM 推理
 
 通过 CUDA 在 NVIDIA GPU 上运行 GGUF 和 `.binarius` 模型。使用 [CLI](https://github.com/lastremix/binarius-cli) 启动本地服务器，通过 API 流式接收聊天回复。

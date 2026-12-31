@@ -1,3 +1,13 @@
+<p align="center"><img src="docs/assets/cover.svg" width="100%" alt="Binarius Inferer v1"></p>
+
+<p align="center">
+  <a href="https://github.com/LastRemix/binarius/releases/tag/v1"><img height="28" alt="Release v1" src="docs/assets/badge-v1.svg"></a>
+  <a href="docs/dependencies.txt"><img height="28" alt="Linux x64" src="docs/assets/badge-linux.svg"></a>
+  <a href="#início-local"><img height="28" alt="API Chat" src="docs/assets/badge-api.svg"></a>
+  <a href="notices/CUDA-EULA.txt"><img height="28" alt="NVIDIA CUDA" src="docs/assets/badge-cuda.svg"></a>
+  <a href="#início-local"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
+</p>
+
 # Binarius Inferer v1 · Inferência local de LLM no Linux
 
 Execute modelos GGUF e `.binarius` em GPUs NVIDIA com CUDA. Use a [CLI](https://github.com/lastremix/binarius-cli) para iniciar um servidor local e receber respostas de chat em streaming pela API.

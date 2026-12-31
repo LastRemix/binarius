@@ -1,0 +1,75 @@
+# Binarius Inferer v1 · Inferencia local de LLM en Linux
+
+Ejecutá modelos GGUF y `.binarius` en GPU NVIDIA con CUDA. Usá la [CLI](https://github.com/lastremix/binarius-cli) para iniciar un servidor local y recibir respuestas de chat por streaming desde la API.
+
+[English](README.md) · [Español](LEEME.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Magyar](README.hu.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
+
+**Linux x86-64 · RTX 5090 · `GLIBC_2.44` · `GLIBCXX_3.4.32`**
+
+Comprobé inferencia por terminal y API en una RTX 5090. La compilación también contiene código para RTX 20, 30 y 40. La ejecución en esas tres generaciones sigue pendiente. Reservá 11 GiB libres para extraer el contenido, además del espacio para la descarga y los pesos.
+
+Antes de instalar, leé el [acuerdo](LICENCIA-BINARIA.md) ([inglés](BINARY-LICENSE.md)), verificá la huella del archivo Linux de [GitHub Releases](https://github.com/lastremix/binarius/releases) y extraelo. El archivo automático del repositorio solo incluye documentación, avisos y fuentes de bibliotecas.
+
+Los dos modos de coordinación requieren Linux con glibc 2.44 o posterior y procfs. Comprobé el arranque automático de la etapa remota de GLM-5.3-Flash en dos equipos con tres GPU (2 + 1). Los seis tokens de salida coincidieron con la ejecución manual por terminal. Quedan sin medir la cancelación durante la generación remota y el corte físico del enlace.
+
+Linux x86_64 · NVIDIA Blackwell sm_120a · Referencia Ubuntu 26.10 y RTX 5090
+
+Esta compilación de Free reúne dos clientes independientes y cinco ejecutables de motor en `bin/`. Mantené las carpetas bin y lib juntas y no copies los pesos en esa carpeta. El controlador NVIDIA y las bibliotecas de sistema indicadas en [dependencias](docs/dependencies.txt) deben estar disponibles. CUDA Runtime se enlaza de forma estática. La entrega no incluye pesos, borradores ni conversor.
+
+## Bibliotecas multimedia
+
+Esta edición usa FFmpeg 8.1.4 bajo [GNU LGPL 2.1 o posterior](notices/ffmpeg/COPYING.LGPLv2.1). Se acompaña el [archivo de fuentes](source/ffmpeg-8.1.4.tar.xz), el [cambio aplicado](source/changes.diff) y las [instrucciones de compilación y sustitución](source/README.md). La huella confirma el estado original y no impide sustituir las bibliotecas.
+
+Los clientes binarius y binarius-inferer tienen [licencia MIT](notices/cli/LICENSE). El primero inicia binarius-core. El segundo inicia el servidor. Las condiciones de cada componente se mantienen por separado.
+
+## Arranque local
+
+Desde la carpeta extraída, comprobá los archivos e iniciá una de las dos rutas. Reemplazá la ruta al modelo por la tuya.
+
+```bash
+sha256sum -c SHA256SUMS
+./bin/binarius-inferer native /ruta/modelo.binarius --host 127.0.0.1 --port 8080 --model-id local
+```
+
+Para un GGUF usá Translate. Si está dividido en partes, indicá la primera y conservá las demás a su lado.
+
+```bash
+./bin/binarius-inferer translate /ruta/modelo.gguf --host 127.0.0.1 --port 8080 --model-id local
+```
+
+En otra terminal, consultá el estado y pedí una respuesta progresiva.
+
+```bash
+curl -fsS http://127.0.0.1:8080/health
+curl -fsS http://127.0.0.1:8080/v1/models
+curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"local","messages":[{"role":"user","content":"¿Cuánto es 19 por 17?"}],"stream":true,"max_tokens":128}'
+```
+
+El razonamiento queda activado por defecto en modelos compatibles. Usá `"enable_thinking":false` para apagarlo por solicitud.
+
+## Funciones de Free
+
+- **NITRO** para Qwen4-35B-A3B con DFlash2. Agregá `--spec dflash2 --draft-model /ruta/borrador --draft-tokens auto --nitro 4` al arranque. El valor 0 conserva el automático. Del 1 al 7 se limita la cantidad de propuestas por ronda. El modelo principal las verifica.
+- **Looped** para GLM-5.3-Flash. Por ejemplo, agregá `--looped 1:3:2` y elegí `local-looped` en el pedido. El modelo `local` sigue disponible.
+- **Abliteration** requiere una dirección compatible mediante `--abliterate ARCHIVO`. Consultá los nombres ofrecidos en `/v1/models`.
+- **Constellation** distribuye las capas de GLM-5.3-Flash. Consultá la [guía de terminal](docs/constellation.md) y la [API de tokens](docs/coordinators.es.md). Con un alias de OpenSSH autorizado y los mismos pesos en ambos equipos, la API inicia y cierra la etapa remota en cada pedido.
+- **Flow · Experimental** carga partes a demanda. Puede requerir conexión.
+- **RESSONANCE · Experimental** permite elegir servidores de chat y cargar en segundo plano un modelo preferido. Consultá los [límites de residencia](docs/coordinators.es.md).
+
+`binarius` permite inferencia por terminal, `binarius-serve` expone la API y `binarius-perplexity` puntúa texto. El ejecutable `binarius-kimi-node` incluye etapas remotas de Kimi. Falta validarlo con los pesos entrenados.
+
+## Alcance de la entrega
+
+Consultá el [mapa de licencias](LICENSE.md) y la [procedencia](notices/ORIGINS.md). Las licencias de terceros y de los pesos se conservan.
+
+GLM-5.4 queda fuera de la compatibilidad acreditada de GLM-5.3-Flash. En Qwen4 se observó un error al pedir exactamente 60 números primos. Esta compilación no acredita una corrección de ese caso.
+
+## Uso del motor
+
+El motor se obtiene en [GitHub Releases](https://github.com/lastremix/binarius/releases) o en la página oficial indicada en la edición. Los clientes independientes de `lastremix/binarius-cli` se ofrecen bajo MIT. Los pesos se distribuyen por separado.
+
+Free contempla uso personal, educativo y de investigación sin fines comerciales y evaluación interna de empresas sin producción ni servicios a terceros. Incluye todas las funciones sin límites de licencia por GPU o nodo. Supporter es un aporte mensual voluntario de USD 10 con los mismos permisos.
+
+Las [condiciones del binario](LICENCIA-BINARIA.md) permiten instalaciones propias, copias de respaldo y contenedores privados. La distribución pública del binario del motor se reserva al canal oficial. Para Enterprise, escribí a [Contact@lastremix.com](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise). Este resumen no otorga permisos ni sustituye al acuerdo del binario o a las condiciones de terceros.

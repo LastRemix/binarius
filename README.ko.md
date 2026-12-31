@@ -1,0 +1,57 @@
+# Binarius Inferer v1 · Linux에서 로컬 LLM 추론
+
+CUDA를 사용해 NVIDIA GPU에서 GGUF 및 `.binarius` 모델을 실행하세요. [CLI](https://github.com/lastremix/binarius-cli)로 로컬 서버를 시작하고 API를 통해 채팅 응답을 스트리밍으로 받을 수 있습니다.
+
+[English](README.md) · [Español](LEEME.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Magyar](README.hu.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
+
+**Linux x86-64 · RTX 5090 · `GLIBC_2.44` · `GLIBCXX_3.4.32`**
+
+RTX 5090에서 명령줄과 API를 통한 추론을 확인했습니다. RTX 20, 30, 40 시리즈용 코드도 포함되어 있지만 이 세 세대에서는 아직 실행을 확인하지 않았습니다. 다운로드 및 가중치 저장 공간 외에 압축 해제용으로 11 GiB를 확보하세요.
+
+**Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
+
+## 로컬 실행
+
+공식 다운로드 페이지 또는 GitHub Releases에서 Linux 압축 파일을 받으세요. 설치 전에 계약서를 읽고 압축 파일의 SHA-256 값을 확인한 다음 압축을 푸세요. 모델 가중치는 별도로 준비합니다. 호환되는 NVIDIA 드라이버와 목록에 있는 시스템 라이브러리가 필요합니다. bin과 lib 폴더는 같은 상위 폴더에 두세요.
+
+압축을 푼 폴더에서 파일을 확인하세요. 모델 경로를 바꾸고 시작 명령 중 하나만 실행하세요. 분할된 GGUF는 첫 번째 파일을 지정하고 나머지도 같은 폴더에 두세요.
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+**Native · .binarius**
+
+```sh
+./bin/binarius-inferer native /path/to/model.binarius --host 127.0.0.1 --port 8080 --model-id local
+```
+
+**Translate · GGUF**
+
+```sh
+./bin/binarius-inferer translate /path/to/model.gguf --host 127.0.0.1 --port 8080 --model-id local
+```
+
+다른 터미널에서 서비스 상태와 모델 목록을 확인하고 스트리밍 응답을 요청하세요. 서버는 로컬 연결만 받습니다. 지원 모델에서는 사고 기능이 기본으로 켜집니다. 끄려면 요청에 다음 필드를 추가하세요. `"enable_thinking":false`
+
+```sh
+curl -fsS http://127.0.0.1:8080/health
+curl -fsS http://127.0.0.1:8080/v1/models
+curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"local","messages":[{"role":"user","content":"19 × 17 = ?"}],"stream":true,"max_tokens":128}'
+```
+
+[Constellation · GLM-5.3-Flash](docs/constellation.md) · [API · Linux](docs/coordinators.md)
+
+## 사용 및 배포
+
+- **Free** — 비상업적 개인 사용, 교육, 연구 및 기업 내부 평가가 가능합니다. 내부 평가에는 실제 운영이나 제삼자 대상 서비스가 포함되지 않습니다. 라이선스는 모든 기능을 제공하며 GPU와 노드 수를 제한하지 않습니다.
+- **Supporter · USD 10** — 선택 사항인 월 후원금입니다. 사용 권한은 Free와 같습니다.
+- **Enterprise** — 기업의 실제 운영, 고객용 호스팅 서비스 또는 제삼자용 제품에 포함하려면 별도 계약이 필요합니다. [Contact@lastremix.com](mailto:Contact@lastremix.com)
+
+자체 설치, 백업, 비공개 컨테이너가 허용됩니다. 공식 링크를 공유하세요. 독점 엔진의 공개 배포는 공식 채널로 제한됩니다. 기존 권리와 클라이언트 및 구성 요소의 라이선스는 유지됩니다.
+
+이 안내는 요약입니다. 영어와 스페인어 계약서 및 라이브러리 교체 지침을 확인하세요.
+
+[English](BINARY-LICENSE.md) · [Español](LICENCIA-BINARIA.md) · [CLI · MIT](notices/cli/LICENSE) · [FFmpeg 8.1.4 · LGPL 2.1+](source/README.md) · [CUDA](notices/CUDA-EULA.txt) · [Apache 2.0](notices/ORIGINS.md) · [©](notices/INDEX.md)

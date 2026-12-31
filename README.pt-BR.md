@@ -1,0 +1,57 @@
+# Binarius Inferer v1 · Inferência local de LLM no Linux
+
+Execute modelos GGUF e `.binarius` em GPUs NVIDIA com CUDA. Use a [CLI](https://github.com/lastremix/binarius-cli) para iniciar um servidor local e receber respostas de chat em streaming pela API.
+
+[English](README.md) · [Español](LEEME.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Magyar](README.hu.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
+
+**Linux x86-64 · RTX 5090 · `GLIBC_2.44` · `GLIBCXX_3.4.32`**
+
+Verifiquei a inferência pela linha de comando e pela API em uma RTX 5090. O pacote inclui código para RTX 20, 30 e 40. Faltam testes nessas três gerações. Reserve 11 GiB para a extração, além do espaço para o download e os pesos.
+
+**Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
+
+## Início local
+
+Baixe o pacote Linux pela página oficial ou pelo GitHub Releases. Leia o contrato antes da instalação, confira a soma SHA-256 e extraia o arquivo. Os pesos são obtidos separadamente. Use um driver NVIDIA compatível e as bibliotecas indicadas. Mantenha bin e lib lado a lado.
+
+Confira os arquivos na pasta extraída. Troque o caminho pelo do seu modelo e use apenas um dos comandos de inicialização. Para GGUF dividido, indique a primeira parte e deixe as demais na mesma pasta.
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+**Native · .binarius**
+
+```sh
+./bin/binarius-inferer native /path/to/model.binarius --host 127.0.0.1 --port 8080 --model-id local
+```
+
+**Translate · GGUF**
+
+```sh
+./bin/binarius-inferer translate /path/to/model.gguf --host 127.0.0.1 --port 8080 --model-id local
+```
+
+Em outro terminal, consulte o estado do serviço, liste os modelos e envie uma solicitação com resposta progressiva. O servidor escuta apenas localmente. Nos modelos compatíveis, o raciocínio vem ativado. Para desativá-lo, inclua na solicitação `"enable_thinking":false`
+
+```sh
+curl -fsS http://127.0.0.1:8080/health
+curl -fsS http://127.0.0.1:8080/v1/models
+curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"local","messages":[{"role":"user","content":"19 × 17 = ?"}],"stream":true,"max_tokens":128}'
+```
+
+[Constellation · GLM-5.3-Flash](docs/constellation.md) · [API · Linux](docs/coordinators.md)
+
+## Uso e distribuição
+
+- **Free** — Uso pessoal, educacional e de pesquisa sem fins comerciais e avaliação interna por empresas fora de produção e sem serviço a terceiros. Inclui todos os recursos, sem limite de licença por GPU ou nó.
+- **Supporter · USD 10** — Contribuição mensal opcional com os mesmos direitos do Free.
+- **Enterprise** — A produção empresarial, os serviços hospedados para clientes e a integração em produtos para terceiros exigem contrato separado. [Contact@lastremix.com](mailto:Contact@lastremix.com)
+
+São permitidos instalações próprias, backups e contêineres privados. Compartilhe o link oficial. A distribuição pública do motor proprietário fica reservada aos canais oficiais. Direitos anteriores e licenças dos clientes e componentes continuam em vigor.
+
+Resumo informativo. Consulte o contrato em inglês ou espanhol e as instruções para substituir as bibliotecas.
+
+[English](BINARY-LICENSE.md) · [Español](LICENCIA-BINARIA.md) · [CLI · MIT](notices/cli/LICENSE) · [FFmpeg 8.1.4 · LGPL 2.1+](source/README.md) · [CUDA](notices/CUDA-EULA.txt) · [Apache 2.0](notices/ORIGINS.md) · [©](notices/INDEX.md)

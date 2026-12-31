@@ -1,0 +1,57 @@
+# Binarius Inferer v1 · Inférence locale de LLM sous Linux
+
+Exécutez des modèles GGUF et `.binarius` sur des GPU NVIDIA avec CUDA. Lancez un serveur local avec la [CLI](https://github.com/lastremix/binarius-cli) et recevez les réponses du chat en continu via l’API.
+
+[English](README.md) · [Español](LEEME.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Magyar](README.hu.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
+
+**Linux x86-64 · RTX 5090 · `GLIBC_2.44` · `GLIBCXX_3.4.32`**
+
+J’ai vérifié l’inférence en ligne de commande et via l’API sur une RTX 5090. Le code pour les RTX 20, 30 et 40 est inclus. Les essais sur ces trois générations restent à faire. Prévoir 11 Gio pour l’extraction en plus du téléchargement et des poids.
+
+**Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
+
+## Démarrage local
+
+Téléchargez l’archive Linux depuis la page officielle ou GitHub Releases. Lisez le contrat avant installation, vérifiez la somme SHA-256 et décompressez le fichier. Les poids sont fournis séparément. Installez le pilote NVIDIA adapté et les bibliothèques indiquées. Gardez bin et lib côte à côte.
+
+Vérifiez les fichiers depuis le dossier extrait. Remplacez le chemin du modèle et lancez une seule commande de démarrage. Pour un GGUF fractionné, indiquez le premier fichier et gardez les autres dans le même dossier.
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+**Native · .binarius**
+
+```sh
+./bin/binarius-inferer native /path/to/model.binarius --host 127.0.0.1 --port 8080 --model-id local
+```
+
+**Translate · GGUF**
+
+```sh
+./bin/binarius-inferer translate /path/to/model.gguf --host 127.0.0.1 --port 8080 --model-id local
+```
+
+Dans un autre terminal, vérifiez le service, affichez les modèles et envoyez une requête en continu. Le serveur écoute uniquement en local. Sur les modèles compatibles, le raisonnement est actif par défaut. Pour le désactiver, ajoutez à la requête `"enable_thinking":false`
+
+```sh
+curl -fsS http://127.0.0.1:8080/health
+curl -fsS http://127.0.0.1:8080/v1/models
+curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"local","messages":[{"role":"user","content":"19 × 17 = ?"}],"stream":true,"max_tokens":128}'
+```
+
+[Constellation · GLM-5.3-Flash](docs/constellation.md) · [API · Linux](docs/coordinators.md)
+
+## Utilisation et distribution
+
+- **Free** — Usage personnel, enseignement et recherche à des fins non commerciales, ainsi qu’évaluation interne en entreprise hors production et sans service à des tiers. Toutes les fonctions sont disponibles sans plafond de licence par GPU ou par nœud.
+- **Supporter · USD 10** — Contribution mensuelle facultative avec les mêmes droits que Free.
+- **Enterprise** — Un accord distinct est requis pour la production en entreprise, les services hébergés pour des clients ou l’intégration à des produits destinés à des tiers. [Contact@lastremix.com](mailto:Contact@lastremix.com)
+
+Les installations pour votre usage, les sauvegardes et les conteneurs privés sont autorisés. Partagez le lien officiel. La distribution publique du moteur propriétaire est réservée aux canaux officiels. Les droits antérieurs et les licences des clients et des composants restent en vigueur.
+
+Ce résumé est indicatif. Consultez le contrat en anglais ou en espagnol et les instructions de remplacement des bibliothèques.
+
+[English](BINARY-LICENSE.md) · [Español](LICENCIA-BINARIA.md) · [CLI · MIT](notices/cli/LICENSE) · [FFmpeg 8.1.4 · LGPL 2.1+](source/README.md) · [CUDA](notices/CUDA-EULA.txt) · [Apache 2.0](notices/ORIGINS.md) · [©](notices/INDEX.md)

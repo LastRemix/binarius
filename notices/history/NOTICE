@@ -1,0 +1,31 @@
+binarius.ai
+Copyright (C) 2026 LAST REMIX
+
+binarius is licensed under the MIT License (see LICENSE).
+
+-------------------------------------------------------------------------------
+Derived code
+-------------------------------------------------------------------------------
+Parts of binarius are derived from other open-source projects licensed under the
+Apache License, Version 2.0. They are credited at the end of LICENSE, and the
+license text is kept in LICENSES/Apache-2.0.txt.
+
+-------------------------------------------------------------------------------
+Bundled third-party code (third_party/)
+  Basalt 0.8.0   third_party/basalt/LICENSE, THIRD_PARTY_LICENSES
+                 QSA register selection adapted from qsa_select_topk.cuh
+-------------------------------------------------------------------------------
+Each directory keeps its own license file:
+
+  cpp-httplib    third_party/cpp-httplib/LICENSE
+  exllamav3      third_party/exllamav3/LICENSE
+  llama-jinja    third_party/llama-jinja/LICENSE, UNICODE-LICENSE
+  nlohmann/json  third_party/nlohmann/LICENSE.MIT
+  spdlog         third_party/spdlog/LICENSE
+  toml++         third_party/tomlplusplus/LICENSE
+  utf8proc       third_party/utf8proc/LICENSE.md
+  xgrammar       third_party/xgrammar/LICENSE, NOTICE
+
+Code compiled into the binaries that does not live in third_party/ (for example
+tables derived from ggml) and the libraries shipped with Windows releases are
+listed in packaging/windows/THIRD_PARTY_NOTICES.md.

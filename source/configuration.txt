@@ -1,0 +1,1 @@
+--cc=./local-cc --prefix=/usr --build-suffix=-lgpl --disable-static --enable-shared --disable-gpl --disable-nonfree --disable-version3 --disable-autodetect --enable-zlib --enable-libdav1d --enable-libjxl --enable-librsvg --disable-network --disable-programs --disable-doc --disable-debug --disable-avdevice --disable-avfilter --disable-encoders --disable-muxers

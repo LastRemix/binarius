@@ -1,0 +1,57 @@
+# Binarius Inferer v1 · 在 Linux 上进行本地 LLM 推理
+
+通过 CUDA 在 NVIDIA GPU 上运行 GGUF 和 `.binarius` 模型。使用 [CLI](https://github.com/lastremix/binarius-cli) 启动本地服务器，通过 API 流式接收聊天回复。
+
+[English](README.md) · [Español](LEEME.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Magyar](README.hu.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
+
+**Linux x86-64 · RTX 5090 · `GLIBC_2.44` · `GLIBCXX_3.4.32`**
+
+已在 RTX 5090 上验证命令行和 API 推理。此版本还包含 RTX 20、30 和 40 系列的代码，这三代显卡尚未实机验证。除下载文件和权重所需的空间外，请另预留 11 GiB 用于解压。
+
+**Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
+
+## 本地启动
+
+从官方下载页或 GitHub Releases 获取 Linux 压缩包。安装前请阅读协议，核对压缩包的 SHA-256 校验值并解压。模型权重需另行获取。请准备兼容的 NVIDIA 驱动和清单中的系统库，将 bin 和 lib 放在同一父目录下。
+
+在解压目录内校验文件。替换模型路径后，选择一条启动命令。对于分卷 GGUF，请指定第一个文件，并将其余文件放在同一目录。
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+**Native · .binarius**
+
+```sh
+./bin/binarius-inferer native /path/to/model.binarius --host 127.0.0.1 --port 8080 --model-id local
+```
+
+**Translate · GGUF**
+
+```sh
+./bin/binarius-inferer translate /path/to/model.gguf --host 127.0.0.1 --port 8080 --model-id local
+```
+
+在另一个终端检查服务状态、列出模型并请求流式回复。服务器仅监听本地连接。支持思考的模型默认启用该功能。如需关闭，请在请求中加入以下字段。 `"enable_thinking":false`
+
+```sh
+curl -fsS http://127.0.0.1:8080/health
+curl -fsS http://127.0.0.1:8080/v1/models
+curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"local","messages":[{"role":"user","content":"19 × 17 = ?"}],"stream":true,"max_tokens":128}'
+```
+
+[Constellation · GLM-5.3-Flash](docs/constellation.md) · [API · Linux](docs/coordinators.md)
+
+## 使用和分发
+
+- **Free** — 允许非商业的个人、教育和研究用途，也允许企业在非生产环境中进行内部评估，评估期间不得向第三方提供服务。包含全部功能，许可不限制 GPU 或节点数量。
+- **Supporter · USD 10** — 每月自愿支持，权限与 Free 相同。
+- **Enterprise** — 企业生产使用、向客户提供托管服务或集成到面向第三方的产品中，需要单独签订协议。 [Contact@lastremix.com](mailto:Contact@lastremix.com)
+
+允许自行安装、备份以及使用私有容器。可分享官方链接。专有引擎仅通过官方渠道公开分发。既有权利以及客户端和其他组件各自的许可保持有效。
+
+本页仅为摘要。请参阅英文或西班牙文协议以及库替换说明。
+
+[English](BINARY-LICENSE.md) · [Español](LICENCIA-BINARIA.md) · [CLI · MIT](notices/cli/LICENSE) · [FFmpeg 8.1.4 · LGPL 2.1+](source/README.md) · [CUDA](notices/CUDA-EULA.txt) · [Apache 2.0](notices/ORIGINS.md) · [©](notices/INDEX.md)

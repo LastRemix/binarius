@@ -1,0 +1,57 @@
+# Binarius Inferer v1 · Linux üzerinde yerel LLM çıkarımı
+
+GGUF ve `.binarius` modellerini NVIDIA GPU’larda CUDA ile çalıştırın. [CLI](https://github.com/lastremix/binarius-cli) üzerinden yerel bir sunucu başlatın ve sohbet yanıtlarını API üzerinden akış halinde alın.
+
+[English](README.md) · [Español](LEEME.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Magyar](README.hu.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
+
+**Linux x86-64 · RTX 5090 · `GLIBC_2.44` · `GLIBCXX_3.4.32`**
+
+Komut satırı ve API üzerinden çıkarımı RTX 5090 üzerinde doğruladım. RTX 20, 30 ve 40 için de kod var. Bu üç nesilde testler henüz yapılmadı. İndirme ve ağırlıklar için gereken alana ek olarak arşivi açmak için 11 GiB ayırın.
+
+**Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
+
+## Yerel başlatma
+
+Linux arşivini resmî sayfadan veya GitHub Releases üzerinden indirin. Kurulumdan önce sözleşmeyi okuyun, arşivin SHA-256 değerini doğrulayın ve arşivi açın. Model ağırlıkları ayrı sağlanır. Uyumlu NVIDIA sürücüsü ve listelenen sistem kitaplıkları gerekir. bin ile lib klasörlerini yan yana tutun.
+
+Dosyaları arşivi açtığınız dizinde doğrulayın. Model yolunu değiştirip başlatma komutlarından yalnızca birini çalıştırın. Parçalı GGUF dosyalarında ilk parçayı belirtin ve diğerlerini aynı dizinde tutun.
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+**Native · .binarius**
+
+```sh
+./bin/binarius-inferer native /path/to/model.binarius --host 127.0.0.1 --port 8080 --model-id local
+```
+
+**Translate · GGUF**
+
+```sh
+./bin/binarius-inferer translate /path/to/model.gguf --host 127.0.0.1 --port 8080 --model-id local
+```
+
+İkinci bir terminalde hizmeti denetleyin, modelleri listeleyin ve akış yanıtı isteyin. Sunucu yalnızca yerel bağlantıları dinler. Desteklenen modellerde akıl yürütme varsayılan olarak açıktır. Kapatmak için isteğe şu alanı ekleyin `"enable_thinking":false`
+
+```sh
+curl -fsS http://127.0.0.1:8080/health
+curl -fsS http://127.0.0.1:8080/v1/models
+curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"local","messages":[{"role":"user","content":"19 × 17 = ?"}],"stream":true,"max_tokens":128}'
+```
+
+[Constellation · GLM-5.3-Flash](docs/constellation.md) · [API · Linux](docs/coordinators.md)
+
+## Kullanım ve dağıtım
+
+- **Free** — Ticari olmayan kişisel kullanım, eğitim ve araştırma ile üretime geçmeden ve üçüncü taraflara hizmet sunmadan yapılan şirket içi değerlendirme. Lisans tüm özellikleri kapsar ve GPU veya düğüm sayısını sınırlamaz.
+- **Supporter · USD 10** — Free ile aynı hakları sağlayan isteğe bağlı aylık katkı.
+- **Enterprise** — Şirket içi üretim, müşterilere barındırılan hizmet sunma veya üçüncü taraflara yönelik ürünlere ekleme için ayrı bir sözleşme gerekir. [Contact@lastremix.com](mailto:Contact@lastremix.com)
+
+Kendi kurulumlarınıza, yedeklerinize ve özel konteynerlerinize izin verilir. Resmî bağlantıyı paylaşabilirsiniz. Kapalı motorun herkese açık dağıtımı resmî kanallarla sınırlıdır. Önceden tanınan haklar ile istemci ve bileşen lisansları korunur.
+
+Bu özet bilgi amaçlıdır. İngilizce ve İspanyolca sözleşmeye ve kitaplık değiştirme talimatlarına aşağıdan ulaşabilirsiniz.
+
+[English](BINARY-LICENSE.md) · [Español](LICENCIA-BINARIA.md) · [CLI · MIT](notices/cli/LICENSE) · [FFmpeg 8.1.4 · LGPL 2.1+](source/README.md) · [CUDA](notices/CUDA-EULA.txt) · [Apache 2.0](notices/ORIGINS.md) · [©](notices/INDEX.md)

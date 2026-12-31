@@ -1,0 +1,14 @@
+--- a/libavformat/jpegxl_anim_dec.c
++++ b/libavformat/jpegxl_anim_dec.c
+@@ -175,6 +175,11 @@
+ 
+     pkt->pos = avio_tell(pb) - offset;
+ 
++    /* Modified 2026-12-30 by LAST REMIX. A short animation can be
++     * entirely buffered by read_header. Emit that packet before EOF. */
++    if (offset == size)
++        return 0;
++
+     ret = avio_read(pb, pkt->data + offset, size - offset);
+     if (ret < 0)
+         return ret;

@@ -1,0 +1,57 @@
+# Binarius Inferer v1 · Linux でのローカル LLM 推論
+
+CUDA を使い、NVIDIA GPU で GGUF と `.binarius` のモデルを実行できます。[CLI](https://github.com/lastremix/binarius-cli) からローカルサーバーを起動し、API 経由でチャットの応答をストリーミングで受け取れます。
+
+[English](README.md) · [Español](LEEME.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Português (Brasil)](README.pt-BR.md) · [Magyar](README.hu.md) · [Türkçe](README.tr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md)
+
+**Linux x86-64 · RTX 5090 · `GLIBC_2.44` · `GLIBCXX_3.4.32`**
+
+RTX 5090 で端末と API からの推論を確認しました。RTX 20、30、40 シリーズ向けのコードも含みますが、これらの実機では未検証です。ダウンロードと重みの保存領域に加え、展開用に 11 GiB を確保してください。
+
+**Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
+
+## ローカルで起動する
+
+公式の配布ページまたは GitHub Releases から Linux 版を入手してください。インストール前に契約を読み、アーカイブの SHA-256 を照合してから展開します。モデルの重みは別途必要です。対応する NVIDIA ドライバーと一覧にあるシステムライブラリを用意し、bin と lib は同じ親ディレクトリに置いてください。
+
+展開したディレクトリでファイルを確認します。モデルのパスを変更し、起動コマンドをどちらか一つ実行します。分割 GGUF は先頭ファイルを指定し、残りも同じ場所に置きます。
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+**Native · .binarius**
+
+```sh
+./bin/binarius-inferer native /path/to/model.binarius --host 127.0.0.1 --port 8080 --model-id local
+```
+
+**Translate · GGUF**
+
+```sh
+./bin/binarius-inferer translate /path/to/model.gguf --host 127.0.0.1 --port 8080 --model-id local
+```
+
+別の端末で稼働状態とモデル一覧を確認し、ストリーミング応答をリクエストします。サーバーはローカルでのみ接続を受け付けます。対応モデルでは思考機能が既定で有効です。無効にするにはリクエストに次の項目を追加します。 `"enable_thinking":false`
+
+```sh
+curl -fsS http://127.0.0.1:8080/health
+curl -fsS http://127.0.0.1:8080/v1/models
+curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"local","messages":[{"role":"user","content":"19 × 17 = ?"}],"stream":true,"max_tokens":128}'
+```
+
+[Constellation · GLM-5.3-Flash](docs/constellation.md) · [API · Linux](docs/coordinators.md)
+
+## 利用と配布
+
+- **Free** — 非商用の個人利用、教育、研究に加え、本番運用や第三者へのサービス提供を伴わない企業内評価が可能です。全機能を利用でき、ライセンス上の GPU 数やノード数の上限はありません。
+- **Supporter · USD 10** — 月額の任意支援です。利用条件は Free と同じです。
+- **Enterprise** — 企業の本番運用、顧客向けのホスティング、第三者向け製品への組み込みには別途契約が必要です。 [Contact@lastremix.com](mailto:Contact@lastremix.com)
+
+自己利用のためのインストール、バックアップ、非公開コンテナは許可されます。公式リンクを共有してください。独自部分を含むエンジンの一般配布は公式経路に限られます。既存の権利および各クライアントと各構成要素のライセンスは維持されます。
+
+本ページは概要です。英語版とスペイン語版の契約およびライブラリの差し替え手順をご確認ください。
+
+[English](BINARY-LICENSE.md) · [Español](LICENCIA-BINARIA.md) · [CLI · MIT](notices/cli/LICENSE) · [FFmpeg 8.1.4 · LGPL 2.1+](source/README.md) · [CUDA](notices/CUDA-EULA.txt) · [Apache 2.0](notices/ORIGINS.md) · [©](notices/INDEX.md)

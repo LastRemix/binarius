@@ -20,6 +20,12 @@ Komut satırı ve API üzerinden çıkarımı RTX 5090 üzerinde doğruladım. R
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## [Motor kullanım planları](https://binarius.ai/#plans)
+
+- **[FREE · $0](https://binarius.ai/#getbin)** — Ticari olmayan kişisel kullanım, eğitim ve araştırma için uygundur. Şirketler üretime geçmeden ve üçüncü taraflara hizmet sunmadan motoru kendi bünyelerinde değerlendirebilir.
+- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Aylık katkı isteğe bağlıdır. Kullanım hakları ve sunulan özellikler Free ile aynıdır. Teknik destek garantisi verilmez.
+- **[ENTERPRISE · Bize ulaşın](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — Motoru ticari amaçla üretim ortamında kullanmak veya üçüncü taraflara hizmet sunmak için önceden ayrı bir sözleşme yapmak gerekir.
+
 ## Linux x86-64 üzerinde kurulum
 
 Bu komutu yalnızca [ikili dosyaların lisans sözleşmesini](https://binarius.ai/downloads/v1/BINARY-LICENSE.md) kabul ediyorsanız çalıştırın. Komut, Inferer v1’in kararlı sürümünü iki istemcisiyle birlikte `sudo` kullanmadan kurar. Komutlar `~/.local/bin` dizinine yerleştirilir. Model ağırlıkları pakete dahil değildir. [MIT lisanslı CLI](https://github.com/lastremix/binarius-cli) aracını ayrı olarak da kurabilirsiniz.

@@ -20,6 +20,12 @@
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## [引擎使用方案](https://binarius.ai/#plans)
+
+- **[FREE · $0](https://binarius.ai/#getbin)** — 可用于非商业性质的个人使用、教学和研究。企业可在非生产环境中进行内部评估，评估期间不得向第三方提供服务。
+- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — 每月可自愿提供资金支持。使用权限和功能与 Free 相同，不保证提供技术支持。
+- **[ENTERPRISE · 联系我们](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — 如需将引擎用于商业生产环境，或通过引擎向第三方提供服务，须事先另行签订协议。
+
 ## 在 Linux x86-64 上安装
 
 仅在同意[二进制软件许可协议](https://binarius.ai/downloads/v1/BINARY-LICENSE.md)后运行以下命令。该命令会同时安装 Inferer v1 稳定版和两个客户端，无需使用 `sudo`。命令安装在 `~/.local/bin` 目录中，不包含模型权重。也可以单独安装[采用 MIT 许可证的 CLI](https://github.com/lastremix/binarius-cli)。

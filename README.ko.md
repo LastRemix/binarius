@@ -20,6 +20,12 @@ RTX 5090에서 명령줄과 API를 통한 추론을 확인했습니다. RTX 20, 
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## [엔진 이용 플랜](https://binarius.ai/#plans)
+
+- **[FREE · $0](https://binarius.ai/#getbin)** — 비상업적 개인 사용, 교육, 연구가 가능합니다. 기업은 실제 운영이나 제삼자 대상 서비스 제공 없이 내부 평가를 진행할 수 있습니다.
+- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — 매월 자발적으로 후원할 수 있습니다. 엔진 사용 권한과 이용 가능한 기능은 Free와 동일하며 기술 지원은 보장되지 않습니다.
+- **[ENTERPRISE · 문의하기](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — 엔진을 상업적 목적으로 실제 운영에 사용하거나 제삼자에게 서비스를 제공하려면 사용을 시작하기 전에 별도 계약을 체결해야 합니다.
+
 ## Linux x86-64에 설치
 
 [바이너리 라이선스 계약](https://binarius.ai/downloads/v1/BINARY-LICENSE.md)에 동의하는 경우에만 다음 명령을 실행하세요. `sudo` 없이 Inferer v1 안정 버전과 두 클라이언트를 함께 설치합니다. 명령어는 `~/.local/bin`에 설치됩니다. 모델 가중치는 포함되지 않습니다. [MIT 라이선스 CLI](https://github.com/lastremix/binarius-cli)만 따로 설치할 수도 있습니다.

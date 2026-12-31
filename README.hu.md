@@ -20,6 +20,12 @@ Az inferenciát parancssorból és API-n keresztül RTX 5090 kártyán ellenőri
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## [A motor használati csomagjai](https://binarius.ai/#plans)
+
+- **[FREE · $0](https://binarius.ai/#getbin)** — Nem kereskedelmi célú személyes, oktatási és kutatási használat, valamint belső vállalati tesztelés éles üzem és harmadik félnek nyújtott szolgáltatás nélkül.
+- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — A havi hozzájárulás önkéntes. A jogosultságok és a funkciók megegyeznek a Free csomagéival. A műszaki támogatás nem garantált.
+- **[ENTERPRISE · Lépjen kapcsolatba velünk](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — A motor üzleti célú éles használatához vagy harmadik félnek nyújtott szolgáltatásokhoz előzetesen külön megállapodást kell kötni.
+
 ## Telepítés Linux x86-64 rendszeren
 
 Csak akkor futtasd a parancsot, ha elfogadod a [bináris fájlok licencfeltételeit](https://binarius.ai/downloads/v1/BINARY-LICENSE.md). A telepítő az Inferer v1 stabil kiadását mindkét klienssel együtt telepíti a `sudo` használata nélkül. A parancsok a `~/.local/bin` könyvtárba kerülnek. A csomag nem tartalmaz modellsúlyokat. Az [MIT-licencű CLI](https://github.com/lastremix/binarius-cli) külön is telepíthető.

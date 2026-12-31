@@ -20,6 +20,12 @@ Verifiquei a inferência pela linha de comando e pela API em uma RTX 5090. O pac
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## [Planos de uso do motor](https://binarius.ai/#plans)
+
+- **[FREE · $0](https://binarius.ai/#getbin)** — Uso pessoal, educacional e de pesquisa sem fins comerciais. Empresas podem avaliar o motor internamente, fora de produção e sem prestar serviços a terceiros.
+- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — A contribuição mensal é voluntária. Você mantém as mesmas permissões e funcionalidades do Free, sem garantia de suporte técnico.
+- **[ENTERPRISE · Fale conosco](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — É preciso firmar um acordo separado antes de usar o motor em produção comercial ou prestar serviços a terceiros.
+
 ## Instalação no Linux x86-64
 
 Execute este comando somente se aceitar o [contrato de licença dos binários](https://binarius.ai/downloads/v1/BINARY-LICENSE.md). Ele instala a versão estável do Inferer v1 junto com os dois clientes, sem usar `sudo`. Os comandos ficam em `~/.local/bin`. Os pesos dos modelos não estão incluídos. Você também pode instalar a [CLI com licença MIT](https://github.com/lastremix/binarius-cli) separadamente.

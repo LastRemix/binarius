@@ -22,6 +22,12 @@ I verified CLI and API inference on an RTX 5090. The build also contains code fo
 
 This Linux x86-64 build targets NVIDIA Blackwell sm_120a. Keep the bin and lib directories together. See the [local guide](LEEME.md) for Native, Translate, Constellation, model-specific options and limitations.
 
+## [Engine usage plans](https://binarius.ai/#plans)
+
+- **[FREE · $0](https://binarius.ai/#getbin)** — Noncommercial personal, educational and research use. Businesses may evaluate the engine internally outside production, without providing services to third parties.
+- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Monthly contributions are voluntary. You keep the same permissions and features as Free. Technical support is not guaranteed.
+- **[ENTERPRISE · Contact us](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — A separate agreement is required before using the engine in commercial production or providing services to third parties.
+
 ## Install on Linux x86-64
 
 Run this command only if you accept the [binary agreement](https://binarius.ai/downloads/v1/BINARY-LICENSE.md). It installs the stable release of Inferer v1 and both clients together without `sudo`. Commands go in `~/.local/bin`. Model weights are excluded. You can also install the [MIT CLI](https://github.com/lastremix/binarius-cli) separately.

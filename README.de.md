@@ -20,6 +20,12 @@ Ich habe die Inferenz über CLI und API auf einer RTX 5090 geprüft. Code für R
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## [Nutzungspläne für die Engine](https://binarius.ai/#plans)
+
+- **[FREE · $0](https://binarius.ai/#getbin)** — Persönliche Nutzung, Bildung und Forschung zu nichtkommerziellen Zwecken. Unternehmen dürfen die Engine intern testen, ohne Produktivbetrieb oder Dienste für Dritte.
+- **[SUPPORT · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Der monatliche Beitrag ist freiwillig. Rechte und Funktionen bleiben wie bei Free. Technischer Support ist nicht garantiert.
+- **[ENTERPRISE · Kontakt aufnehmen](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — Für den kommerziellen Produktivbetrieb der Engine oder die Erbringung von Diensten für Dritte ist vorab eine gesonderte Vereinbarung erforderlich.
+
 ## Installation unter Linux x86-64
 
 Führe diesen Befehl nur aus, wenn du die [Lizenzbedingungen für die Binärdateien](https://binarius.ai/downloads/v1/BINARY-LICENSE.md) akzeptierst. Er installiert die stabile Version von Inferer v1 und beide Clients gemeinsam ohne `sudo`. Die Befehle liegen in `~/.local/bin`. Modellgewichte sind nicht enthalten. Du kannst die [CLI unter MIT-Lizenz](https://github.com/lastremix/binarius-cli) auch separat installieren.

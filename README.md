@@ -40,7 +40,7 @@ This Linux x86-64 build targets NVIDIA Blackwell sm_120a. Keep the bin and lib d
 ## [Engine usage plans](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — Noncommercial personal, educational and research use. Businesses may evaluate the engine internally outside production, without providing services to third parties.
-- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Monthly contributions are voluntary. You keep the same permissions and features as Free. Technical support is not guaranteed. Coming soon. We’ll offer a Discord role and early access to experimental builds in a private channel. Membership isn’t open yet.
+- **[SUPPORTER · USD 10](https://buy.stripe.com/9B628rfKfdJl8aUgYt0kE00)** — Monthly contributions are voluntary. You keep the same permissions and features as Free. Technical support is not guaranteed. Join our Discord and enter your Discord User ID at checkout. We manually confirm payment for the Support role and private #early-access channel for future experimental builds. Applicable taxes are extra. Cancel by email. [Contact@lastremix.com](mailto:Contact@lastremix.com)
 - **[ENTERPRISE · Contact us](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — A separate agreement is required before using the engine in commercial production or providing services to third parties.
 
 ## Install on Linux x86-64

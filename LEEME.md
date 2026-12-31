@@ -44,7 +44,7 @@ Esta compilación de Free reúne dos clientes independientes y cinco ejecutables
 ## [Planes de uso del motor](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — Uso personal, educativo y de investigación sin fines comerciales. Las empresas pueden evaluarlo internamente sin usarlo en producción ni prestar servicios a terceros.
-- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — El aporte mensual es voluntario. Conservás los mismos permisos y funciones que en Free, sin garantía de soporte técnico. Próximamente. Vamos a ofrecer un rol en Discord y acceso anticipado a versiones experimentales en un canal privado. La inscripción todavía está cerrada.
+- **[SUPPORTER · USD 10](https://buy.stripe.com/9B628rfKfdJl8aUgYt0kE00)** — El aporte mensual es voluntario. Conservás los mismos permisos y funciones que en Free, sin garantía de soporte técnico. Sumate al Discord e ingresá tu ID de usuario al pagar. Verificamos el pago manualmente para darte el rol Support y acceso al canal privado #early-access con futuras versiones experimentales. Se suman los impuestos que correspondan. Podés cancelar por correo. [Contact@lastremix.com](mailto:Contact@lastremix.com)
 - **[ENTERPRISE · Contactanos](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — Necesitás un acuerdo previo y separado para usar el motor en producción comercial o prestar servicios a terceros.
 
 ## Instalación en Linux x86-64

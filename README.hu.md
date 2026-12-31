@@ -38,7 +38,7 @@ Az inferenciát parancssorból és API-n keresztül RTX 5090 kártyán ellenőri
 ## [A motor használati csomagjai](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — Nem kereskedelmi célú személyes, oktatási és kutatási használat, valamint belső vállalati tesztelés éles üzem és harmadik félnek nyújtott szolgáltatás nélkül.
-- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — A havi hozzájárulás önkéntes. A jogosultságok és a funkciók megegyeznek a Free csomagéival. A műszaki támogatás nem garantált. Hamarosan Discord-szerepkört és privát csatornán korai hozzáférést kínálunk a kísérleti verziókhoz. A jelentkezés még nem indult el.
+- **[SUPPORTER · USD 10](https://buy.stripe.com/9B628rfKfdJl8aUgYt0kE00)** — A havi hozzájárulás önkéntes. A jogosultságok és a funkciók megegyeznek a Free csomagéival. A műszaki támogatás nem garantált. Csatlakozz a Discord-szerverünkhöz és fizetéskor add meg a Discord-felhasználói azonosítódat. A fizetés kézi ellenőrzése után megkapod a Support szerepkört és a későbbi kísérleti verziókat kínáló privát #early-access csatornát. Az esetleges adók külön fizetendők. Lemondás e-mailben. [Contact@lastremix.com](mailto:Contact@lastremix.com)
 - **[ENTERPRISE · Lépjen kapcsolatba velünk](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — A motor üzleti célú éles használatához vagy harmadik félnek nyújtott szolgáltatásokhoz előzetesen külön megállapodást kell kötni.
 
 ## Telepítés Linux x86-64 rendszeren

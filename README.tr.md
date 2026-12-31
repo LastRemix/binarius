@@ -38,7 +38,7 @@ Komut satırı ve API üzerinden çıkarımı RTX 5090 üzerinde doğruladım. R
 ## [Motor kullanım planları](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — Ticari olmayan kişisel kullanım, eğitim ve araştırma için uygundur. Şirketler üretime geçmeden ve üçüncü taraflara hizmet sunmadan motoru kendi bünyelerinde değerlendirebilir.
-- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — Aylık katkı isteğe bağlıdır. Kullanım hakları ve sunulan özellikler Free ile aynıdır. Teknik destek garantisi verilmez. Yakında bir Discord rolü ve özel bir kanalda deneysel sürümlere erken erişim sunacağız. Üyelik başvuruları henüz açılmadı.
+- **[SUPPORTER · USD 10](https://buy.stripe.com/9B628rfKfdJl8aUgYt0kE00)** — Aylık katkı isteğe bağlıdır. Kullanım hakları ve sunulan özellikler Free ile aynıdır. Teknik destek garantisi verilmez. Discord sunucumuza katılın ve ödeme sırasında Discord kullanıcı kimliğinizi girin. Ödemenizi elle doğruladıktan sonra Support rolünü ve gelecek deneysel sürümleri erkenden sunan özel #early-access kanalına erişimi veriyoruz. Varsa vergiler ayrıca eklenir. E-postayla iptal edebilirsiniz. [Contact@lastremix.com](mailto:Contact@lastremix.com)
 - **[ENTERPRISE · Bize ulaşın](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — Motoru ticari amaçla üretim ortamında kullanmak veya üçüncü taraflara hizmet sunmak için önceden ayrı bir sözleşme yapmak gerekir.
 
 ## Linux x86-64 üzerinde kurulum

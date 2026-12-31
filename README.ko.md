@@ -38,7 +38,7 @@ RTX 5090에서 명령줄과 API를 통한 추론을 확인했습니다. RTX 20, 
 ## [엔진 이용 플랜](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — 비상업적 개인 사용, 교육, 연구가 가능합니다. 기업은 실제 운영이나 제삼자 대상 서비스 제공 없이 내부 평가를 진행할 수 있습니다.
-- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — 매월 자발적으로 후원할 수 있습니다. 엔진 사용 권한과 이용 가능한 기능은 Free와 동일하며 기술 지원은 보장되지 않습니다. 곧 Discord 역할과 비공개 채널을 통한 실험 버전 사전 이용 혜택을 제공할 예정입니다. 아직 가입할 수 없습니다.
+- **[SUPPORTER · USD 10](https://buy.stripe.com/9B628rfKfdJl8aUgYt0kE00)** — 매월 자발적으로 후원할 수 있습니다. 엔진 사용 권한과 이용 가능한 기능은 Free와 동일하며 기술 지원은 보장되지 않습니다. Discord에 가입하고 결제 시 Discord 사용자 ID를 입력하세요. 결제를 수동으로 확인한 후 Support 역할과 향후 실험 버전을 먼저 이용할 수 있는 비공개 #early-access 채널 접근 권한을 드립니다. 해당 세금은 별도입니다. 이메일로 해지할 수 있습니다. [Contact@lastremix.com](mailto:Contact@lastremix.com)
 - **[ENTERPRISE · 문의하기](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — 엔진을 상업적 목적으로 실제 운영에 사용하거나 제삼자에게 서비스를 제공하려면 사용을 시작하기 전에 별도 계약을 체결해야 합니다.
 
 ## Linux x86-64에 설치

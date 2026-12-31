@@ -38,7 +38,7 @@ J’ai vérifié l’inférence en ligne de commande et via l’API sur une RTX 
 ## [Formules d’utilisation du moteur](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — Usage personnel, enseignement et recherche à des fins non commerciales. Évaluation interne en entreprise hors production et sans prestation de services à des tiers.
-- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — La contribution mensuelle est facultative. Les droits et les fonctionnalités restent identiques à ceux de Free, sans garantie d’assistance technique. Nous proposerons bientôt un rôle Discord et un accès anticipé aux versions expérimentales dans un salon privé. Les inscriptions ne sont pas encore ouvertes.
+- **[SUPPORTER · USD 10](https://buy.stripe.com/9B628rfKfdJl8aUgYt0kE00)** — La contribution mensuelle est facultative. Les droits et les fonctionnalités restent identiques à ceux de Free, sans garantie d’assistance technique. Rejoins notre Discord et indique ton identifiant utilisateur Discord au paiement. Nous vérifions le paiement manuellement pour donner le rôle Support et l’accès au salon privé #early-access dédié aux futures versions expérimentales. Taxes en sus le cas échéant. Résiliation par e-mail. [Contact@lastremix.com](mailto:Contact@lastremix.com)
 - **[ENTERPRISE · Contactez-nous](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — Un accord distinct est nécessaire avant d’utiliser le moteur en production commerciale ou de fournir des services à des tiers.
 
 ## Installation sous Linux x86-64

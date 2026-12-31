@@ -38,7 +38,7 @@
 ## [引擎使用方案](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — 可用于非商业性质的个人使用、教学和研究。企业可在非生产环境中进行内部评估，评估期间不得向第三方提供服务。
-- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — 每月可自愿提供资金支持。使用权限和功能与 Free 相同，不保证提供技术支持。 我们将推出 Discord 专属身份组，并通过私密频道提供实验版本的抢先体验。暂未开放加入。
+- **[SUPPORTER · USD 10](https://buy.stripe.com/9B628rfKfdJl8aUgYt0kE00)** — 每月可自愿提供资金支持。使用权限和功能与 Free 相同，不保证提供技术支持。 加入我们的 Discord 并在付款时填写 Discord 用户 ID。我们会人工核实付款，然后授予 Support 身份组和私密频道 #early-access 的访问权限，以便提前体验未来的实验版本。适用税费另计。可通过电子邮件取消订阅。 [Contact@lastremix.com](mailto:Contact@lastremix.com)
 - **[ENTERPRISE · 联系我们](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — 如需将引擎用于商业生产环境，或通过引擎向第三方提供服务，须事先另行签订协议。
 
 ## 在 Linux x86-64 上安装

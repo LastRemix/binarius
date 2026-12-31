@@ -38,7 +38,7 @@ RTX 5090 で端末と API からの推論を確認しました。RTX 20、30、4
 ## [エンジンの利用プラン](https://binarius.ai/#plans)
 
 - **[FREE · $0](https://binarius.ai/#getbin)** — 非商用の個人利用・教育・研究に使えます。企業の社内評価は、本番運用や第三者へのサービス提供を伴わない場合に限ります。
-- **[SUPPORTER · USD 10](mailto:Contact@lastremix.com?subject=Binarius%20Support%20%2410%20monthly)** — 毎月の支援は任意です。利用権限と機能は Free と同じで、技術サポートの提供は保証されません。 今後、Discord の専用ロールと、非公開チャンネルで実験版を先行利用できる特典を提供する予定です。受付はまだ開始していません。
+- **[SUPPORTER · USD 10](https://buy.stripe.com/9B628rfKfdJl8aUgYt0kE00)** — 毎月の支援は任意です。利用権限と機能は Free と同じで、技術サポートの提供は保証されません。 Discord に参加し、支払い時に Discord ユーザー ID を入力してください。入金を手動で確認後、Support ロールを付与します。非公開の #early-access チャンネルで今後の実験版を先行利用できます。税金がかかる場合は別途加算されます。解約はメールで承ります。 [Contact@lastremix.com](mailto:Contact@lastremix.com)
 - **[ENTERPRISE · お問い合わせ](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise)** — エンジンを商用環境で本番運用する場合や、第三者にサービスを提供する場合は、事前に別途契約が必要です。
 
 ## Linux x86-64 へのインストール

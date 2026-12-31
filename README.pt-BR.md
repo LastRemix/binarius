@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/assets/cover.svg" width="100%" alt="Binarius Inferer v1"></p>
 
 <p align="center">
-  <a href="https://github.com/LastRemix/binarius/releases/tag/v1"><img height="28" alt="Release v1" src="docs/assets/badge-v1.svg"></a>
+  <a href="https://binarius.ai/#getbin"><img height="28" alt="Release v1" src="docs/assets/badge-v1.svg"></a>
   <a href="docs/dependencies.txt"><img height="28" alt="Linux x64" src="docs/assets/badge-linux.svg"></a>
   <a href="#início-local"><img height="28" alt="API Chat" src="docs/assets/badge-api.svg"></a>
   <a href="notices/CUDA-EULA.txt"><img height="28" alt="NVIDIA CUDA" src="docs/assets/badge-cuda.svg"></a>
@@ -22,11 +22,73 @@ Verifiquei a inferência pela linha de comando e pela API em uma RTX 5090. O pac
 
 ## Instalação no Linux x86-64
 
-Execute este comando somente se aceitar o [contrato de licença dos binários](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md). Ele instala a versão estável do Inferer v1 junto com os dois clientes, sem usar `sudo`. Os comandos ficam em `~/.local/bin`. Os pesos dos modelos não estão incluídos. Você também pode instalar a [CLI com licença MIT](https://github.com/lastremix/binarius-cli) separadamente.
+Execute este comando somente se aceitar o [contrato de licença dos binários](https://binarius.ai/downloads/v1/BINARY-LICENSE.md). Ele instala a versão estável do Inferer v1 junto com os dois clientes, sem usar `sudo`. Os comandos ficam em `~/.local/bin`. Os pesos dos modelos não estão incluídos. Você também pode instalar a [CLI com licença MIT](https://github.com/lastremix/binarius-cli) separadamente.
 
 ```sh
 curl -fsSL https://binarius.ai/install.sh | sh
 ```
+
+## Compatível com sua ferramenta favorita
+
+<img width="52" height="52" src="docs/assets/harness/hermes.png" alt="Hermes"> &nbsp; <img width="52" height="52" src="docs/assets/harness/t3.png" alt="T3 Code"> &nbsp; <img width="52" height="52" src="docs/assets/harness/orca.png" alt="Orca"> &nbsp; <img width="52" height="52" src="docs/assets/harness/rex.png" alt="Rex"> &nbsp; <img width="52" height="52" src="docs/assets/harness/opencode.png" alt="OpenCode"> &nbsp; <img width="52" height="52" src="docs/assets/harness/curl.svg" alt="cURL">
+
+[Downloads diretos](https://binarius.ai/#getbin) · [Guias de configuração](https://binarius.ai/#harness)
+
+Teste o chat local · `local` · `http://127.0.0.1:8080/v1`
+
+<details>
+<summary>Hermes Agent 1.0.6 · 65,536 tokens · --max-context 65536 · Teste o chat local</summary>
+
+```sh
+hermes chat --safe-mode --oneshot --provider custom --base-url http://127.0.0.1:8080/v1 --model local -q "What is 19 times 17? Reply with only the number."
+```
+
+</details>
+
+<details>
+<summary>T3 Code · OpenCode 2 · Settings → Providers → OpenCode · binarius/local · Guias de configuração</summary>
+
+```sh
+test ! -e opencode.jsonc && test ! -e opencode.json && (set -C; printf '%s\n' '{"providers":{"binarius":{"name":"Binarius","package":"@opencode/ai/providers/openai-compatible","settings":{"baseURL":"http://127.0.0.1:8080/v1"},"models":{"local":{"name":"Binarius local"}}}}}' > opencode.json)
+```
+
+</details>
+
+<details>
+<summary>Orca · Terminal · Binarius CLI 1.1 · Guias de configuração</summary>
+
+```sh
+binarius run local "What is 19 times 17? Reply with only the number." --url http://127.0.0.1:8080
+```
+
+</details>
+
+<details>
+<summary>Rex (Superlogical) · Terminal · Binarius CLI 1.1 · Guias de configuração</summary>
+
+```sh
+rex run --wait -- binarius run local "What is 19 times 17? Reply with only the number." --url http://127.0.0.1:8080
+```
+
+</details>
+
+<details>
+<summary>OpenCode 2 · binarius/local · Guias de configuração</summary>
+
+```sh
+OPENCODE_CONFIG_CONTENT='{"providers":{"binarius":{"name":"Binarius","package":"@opencode/ai/providers/openai-compatible","settings":{"baseURL":"http://127.0.0.1:8080/v1"},"models":{"local":{"name":"Binarius local"}}}}}' opencode run -m binarius/local "What is 19 times 17?"
+```
+
+</details>
+
+<details>
+<summary>cURL · Chat Completions · Teste o chat local</summary>
+
+```sh
+curl -fsS http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: application/json" -d '{"model":"local","messages":[{"role":"user","content":"What is 19 times 17? Reply with only the number."}],"max_tokens":256}'
+```
+
+</details>
 
 ## Velocidade de geração · Qwen4-35B-A3B
 

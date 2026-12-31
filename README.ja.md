@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/assets/cover.svg" width="100%" alt="Binarius Inferer v1"></p>
 
 <p align="center">
-  <a href="https://github.com/LastRemix/binarius/releases/tag/v1"><img height="28" alt="Release v1" src="docs/assets/badge-v1.svg"></a>
+  <a href="https://binarius.ai/#getbin"><img height="28" alt="Release v1" src="docs/assets/badge-v1.svg"></a>
   <a href="docs/dependencies.txt"><img height="28" alt="Linux x64" src="docs/assets/badge-linux.svg"></a>
   <a href="#ローカルで起動する"><img height="28" alt="API Chat" src="docs/assets/badge-api.svg"></a>
   <a href="notices/CUDA-EULA.txt"><img height="28" alt="NVIDIA CUDA" src="docs/assets/badge-cuda.svg"></a>
@@ -22,11 +22,73 @@ RTX 5090 で端末と API からの推論を確認しました。RTX 20、30、4
 
 ## Linux x86-64 へのインストール
 
-[バイナリの使用許諾契約](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md)に同意する場合にのみ、次のコマンドを実行してください。`sudo` を使わずに安定版の Inferer v1 と 2 つのクライアントをまとめてインストールします。コマンドは `~/.local/bin` に配置されます。モデルの重みは含まれません。[MIT ライセンスの CLI](https://github.com/lastremix/binarius-cli) を単独でインストールすることもできます。
+[バイナリの使用許諾契約](https://binarius.ai/downloads/v1/BINARY-LICENSE.md)に同意する場合にのみ、次のコマンドを実行してください。`sudo` を使わずに安定版の Inferer v1 と 2 つのクライアントをまとめてインストールします。コマンドは `~/.local/bin` に配置されます。モデルの重みは含まれません。[MIT ライセンスの CLI](https://github.com/lastremix/binarius-cli) を単独でインストールすることもできます。
 
 ```sh
 curl -fsSL https://binarius.ai/install.sh | sh
 ```
+
+## お気に入りのツールとの連携
+
+<img width="52" height="52" src="docs/assets/harness/hermes.png" alt="Hermes"> &nbsp; <img width="52" height="52" src="docs/assets/harness/t3.png" alt="T3 Code"> &nbsp; <img width="52" height="52" src="docs/assets/harness/orca.png" alt="Orca"> &nbsp; <img width="52" height="52" src="docs/assets/harness/rex.png" alt="Rex"> &nbsp; <img width="52" height="52" src="docs/assets/harness/opencode.png" alt="OpenCode"> &nbsp; <img width="52" height="52" src="docs/assets/harness/curl.svg" alt="cURL">
+
+[直接ダウンロード](https://binarius.ai/#getbin) · [設定ガイド](https://binarius.ai/#harness)
+
+ローカルチャットを試す · `local` · `http://127.0.0.1:8080/v1`
+
+<details>
+<summary>Hermes Agent 1.0.6 · 65,536 tokens · --max-context 65536 · ローカルチャットを試す</summary>
+
+```sh
+hermes chat --safe-mode --oneshot --provider custom --base-url http://127.0.0.1:8080/v1 --model local -q "What is 19 times 17? Reply with only the number."
+```
+
+</details>
+
+<details>
+<summary>T3 Code · OpenCode 2 · Settings → Providers → OpenCode · binarius/local · 設定ガイド</summary>
+
+```sh
+test ! -e opencode.jsonc && test ! -e opencode.json && (set -C; printf '%s\n' '{"providers":{"binarius":{"name":"Binarius","package":"@opencode/ai/providers/openai-compatible","settings":{"baseURL":"http://127.0.0.1:8080/v1"},"models":{"local":{"name":"Binarius local"}}}}}' > opencode.json)
+```
+
+</details>
+
+<details>
+<summary>Orca · Terminal · Binarius CLI 1.1 · 設定ガイド</summary>
+
+```sh
+binarius run local "What is 19 times 17? Reply with only the number." --url http://127.0.0.1:8080
+```
+
+</details>
+
+<details>
+<summary>Rex (Superlogical) · Terminal · Binarius CLI 1.1 · 設定ガイド</summary>
+
+```sh
+rex run --wait -- binarius run local "What is 19 times 17? Reply with only the number." --url http://127.0.0.1:8080
+```
+
+</details>
+
+<details>
+<summary>OpenCode 2 · binarius/local · 設定ガイド</summary>
+
+```sh
+OPENCODE_CONFIG_CONTENT='{"providers":{"binarius":{"name":"Binarius","package":"@opencode/ai/providers/openai-compatible","settings":{"baseURL":"http://127.0.0.1:8080/v1"},"models":{"local":{"name":"Binarius local"}}}}}' opencode run -m binarius/local "What is 19 times 17?"
+```
+
+</details>
+
+<details>
+<summary>cURL · Chat Completions · ローカルチャットを試す</summary>
+
+```sh
+curl -fsS http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: application/json" -d '{"model":"local","messages":[{"role":"user","content":"What is 19 times 17? Reply with only the number."}],"max_tokens":256}'
+```
+
+</details>
 
 ## 生成速度 · Qwen4-35B-A3B
 

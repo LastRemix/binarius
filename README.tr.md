@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/assets/cover.svg" width="100%" alt="Binarius Inferer v1"></p>
 
 <p align="center">
-  <a href="https://github.com/LastRemix/binarius/releases/tag/v1"><img height="28" alt="Release v1" src="docs/assets/badge-v1.svg"></a>
+  <a href="https://binarius.ai/#getbin"><img height="28" alt="Release v1" src="docs/assets/badge-v1.svg"></a>
   <a href="docs/dependencies.txt"><img height="28" alt="Linux x64" src="docs/assets/badge-linux.svg"></a>
   <a href="#yerel-başlatma"><img height="28" alt="API Chat" src="docs/assets/badge-api.svg"></a>
   <a href="notices/CUDA-EULA.txt"><img height="28" alt="NVIDIA CUDA" src="docs/assets/badge-cuda.svg"></a>
@@ -22,11 +22,73 @@ Komut satırı ve API üzerinden çıkarımı RTX 5090 üzerinde doğruladım. R
 
 ## Linux x86-64 üzerinde kurulum
 
-Bu komutu yalnızca [ikili dosyaların lisans sözleşmesini](https://github.com/LastRemix/binarius/blob/main/BINARY-LICENSE.md) kabul ediyorsanız çalıştırın. Komut, Inferer v1’in kararlı sürümünü iki istemcisiyle birlikte `sudo` kullanmadan kurar. Komutlar `~/.local/bin` dizinine yerleştirilir. Model ağırlıkları pakete dahil değildir. [MIT lisanslı CLI](https://github.com/lastremix/binarius-cli) aracını ayrı olarak da kurabilirsiniz.
+Bu komutu yalnızca [ikili dosyaların lisans sözleşmesini](https://binarius.ai/downloads/v1/BINARY-LICENSE.md) kabul ediyorsanız çalıştırın. Komut, Inferer v1’in kararlı sürümünü iki istemcisiyle birlikte `sudo` kullanmadan kurar. Komutlar `~/.local/bin` dizinine yerleştirilir. Model ağırlıkları pakete dahil değildir. [MIT lisanslı CLI](https://github.com/lastremix/binarius-cli) aracını ayrı olarak da kurabilirsiniz.
 
 ```sh
 curl -fsSL https://binarius.ai/install.sh | sh
 ```
+
+## Favori aracınızla uyumlu
+
+<img width="52" height="52" src="docs/assets/harness/hermes.png" alt="Hermes"> &nbsp; <img width="52" height="52" src="docs/assets/harness/t3.png" alt="T3 Code"> &nbsp; <img width="52" height="52" src="docs/assets/harness/orca.png" alt="Orca"> &nbsp; <img width="52" height="52" src="docs/assets/harness/rex.png" alt="Rex"> &nbsp; <img width="52" height="52" src="docs/assets/harness/opencode.png" alt="OpenCode"> &nbsp; <img width="52" height="52" src="docs/assets/harness/curl.svg" alt="cURL">
+
+[Doğrudan indirme](https://binarius.ai/#getbin) · [Kurulum kılavuzları](https://binarius.ai/#harness)
+
+Yerel sohbeti deneyin · `local` · `http://127.0.0.1:8080/v1`
+
+<details>
+<summary>Hermes Agent 1.0.6 · 65,536 tokens · --max-context 65536 · Yerel sohbeti deneyin</summary>
+
+```sh
+hermes chat --safe-mode --oneshot --provider custom --base-url http://127.0.0.1:8080/v1 --model local -q "What is 19 times 17? Reply with only the number."
+```
+
+</details>
+
+<details>
+<summary>T3 Code · OpenCode 2 · Settings → Providers → OpenCode · binarius/local · Kurulum kılavuzları</summary>
+
+```sh
+test ! -e opencode.jsonc && test ! -e opencode.json && (set -C; printf '%s\n' '{"providers":{"binarius":{"name":"Binarius","package":"@opencode/ai/providers/openai-compatible","settings":{"baseURL":"http://127.0.0.1:8080/v1"},"models":{"local":{"name":"Binarius local"}}}}}' > opencode.json)
+```
+
+</details>
+
+<details>
+<summary>Orca · Terminal · Binarius CLI 1.1 · Kurulum kılavuzları</summary>
+
+```sh
+binarius run local "What is 19 times 17? Reply with only the number." --url http://127.0.0.1:8080
+```
+
+</details>
+
+<details>
+<summary>Rex (Superlogical) · Terminal · Binarius CLI 1.1 · Kurulum kılavuzları</summary>
+
+```sh
+rex run --wait -- binarius run local "What is 19 times 17? Reply with only the number." --url http://127.0.0.1:8080
+```
+
+</details>
+
+<details>
+<summary>OpenCode 2 · binarius/local · Kurulum kılavuzları</summary>
+
+```sh
+OPENCODE_CONFIG_CONTENT='{"providers":{"binarius":{"name":"Binarius","package":"@opencode/ai/providers/openai-compatible","settings":{"baseURL":"http://127.0.0.1:8080/v1"},"models":{"local":{"name":"Binarius local"}}}}}' opencode run -m binarius/local "What is 19 times 17?"
+```
+
+</details>
+
+<details>
+<summary>cURL · Chat Completions · Yerel sohbeti deneyin</summary>
+
+```sh
+curl -fsS http://127.0.0.1:8080/v1/chat/completions -H "Content-Type: application/json" -d '{"model":"local","messages":[{"role":"user","content":"What is 19 times 17? Reply with only the number."}],"max_tokens":256}'
+```
+
+</details>
 
 ## Üretim hızı · Qwen4-35B-A3B
 

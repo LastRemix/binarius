@@ -20,6 +20,37 @@ Az inferenciát parancssorból és API-n keresztül RTX 5090 kártyán ellenőri
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## Generálási sebesség · Qwen4-35B-A3B
+
+Feladatonként két futás átlaga egy RTX 5090 kártyán, 2026. 12. 14. Eltérő modellcsomagok, előzetes verzió. [Futások összehasonlítása](https://binarius.ai/benchmarks/)
+
+<details>
+<summary>Beszélgetés · 1200 tokens</summary>
+
+[![Beszélgetés · Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s](docs/assets/speed-0.svg)](https://binarius.ai/benchmarks/?workload=conv)
+
+Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
+
+</details>
+
+<details open>
+<summary>Strukturált kimenet · 8192 tokens</summary>
+
+[![Strukturált kimenet · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)
+
+Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s
+
+</details>
+
+<details>
+<summary>Próza · 1200 tokens</summary>
+
+[![Próza · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
+
+Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
+
+</details>
+
 ## Helyi indítás
 
 Töltsd le a Linux-csomagot a hivatalos oldalról vagy a GitHub Releases felületéről. Telepítés előtt olvasd el a szerződést, ellenőrizd a csomag SHA-256 értékét, majd bontsd ki. A modellsúlyokat külön kell beszerezni. Szükség van a megfelelő NVIDIA-illesztőprogramra és a felsorolt rendszerkönyvtárakra. A bin és a lib mappa maradjon egymás mellett.

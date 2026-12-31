@@ -20,6 +20,37 @@ RTX 5090에서 명령줄과 API를 통한 추론을 확인했습니다. RTX 20, 
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## 생성 속도 · Qwen4-35B-A3B
+
+RTX 5090 한 장으로 각 작업을 두 번 실행한 평균값입니다. 2026년 12월 14일 출시 전 버전에서 서로 다른 모델 패키지를 사용했습니다. [실행 결과 비교](https://binarius.ai/benchmarks/)
+
+<details>
+<summary>대화 · 1200 tokens</summary>
+
+[![대화 · Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s](docs/assets/speed-0.svg)](https://binarius.ai/benchmarks/?workload=conv)
+
+Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
+
+</details>
+
+<details open>
+<summary>구조화된 출력 · 8192 tokens</summary>
+
+[![구조화된 출력 · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)
+
+Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s
+
+</details>
+
+<details>
+<summary>산문 · 1200 tokens</summary>
+
+[![산문 · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
+
+Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
+
+</details>
+
 ## 로컬 실행
 
 공식 다운로드 페이지 또는 GitHub Releases에서 Linux 압축 파일을 받으세요. 설치 전에 계약서를 읽고 압축 파일의 SHA-256 값을 확인한 다음 압축을 푸세요. 모델 가중치는 별도로 준비합니다. 호환되는 NVIDIA 드라이버와 목록에 있는 시스템 라이브러리가 필요합니다. bin과 lib 폴더는 같은 상위 폴더에 두세요.

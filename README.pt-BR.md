@@ -20,6 +20,37 @@ Verifiquei a inferência pela linha de comando e pela API em uma RTX 5090. O pac
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## Velocidade de geração · Qwen4-35B-A3B
+
+Média de duas execuções por tarefa em uma RTX 5090, 14/12/2026. Pacotes diferentes. Versão preliminar. [Comparar execuções](https://binarius.ai/benchmarks/)
+
+<details>
+<summary>Conversa · 1200 tokens</summary>
+
+[![Conversa · Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s](docs/assets/speed-0.svg)](https://binarius.ai/benchmarks/?workload=conv)
+
+Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
+
+</details>
+
+<details open>
+<summary>Saída estruturada · 8192 tokens</summary>
+
+[![Saída estruturada · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)
+
+Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s
+
+</details>
+
+<details>
+<summary>Prosa · 1200 tokens</summary>
+
+[![Prosa · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
+
+Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
+
+</details>
+
 ## Início local
 
 Baixe o pacote Linux pela página oficial ou pelo GitHub Releases. Leia o contrato antes da instalação, confira a soma SHA-256 e extraia o arquivo. Os pesos são obtidos separadamente. Use um driver NVIDIA compatível e as bibliotecas indicadas. Mantenha bin e lib lado a lado.

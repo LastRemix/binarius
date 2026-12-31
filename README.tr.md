@@ -20,6 +20,37 @@ Komut satırı ve API üzerinden çıkarımı RTX 5090 üzerinde doğruladım. R
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## Üretim hızı · Qwen4-35B-A3B
+
+Tek RTX 5090 üzerinde görev başına iki çalıştırmanın ortalaması, 14.12.2026. Farklı model paketleri, ön sürüm. [Sonuçları karşılaştır](https://binarius.ai/benchmarks/)
+
+<details>
+<summary>Sohbet · 1200 tokens</summary>
+
+[![Sohbet · Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s](docs/assets/speed-0.svg)](https://binarius.ai/benchmarks/?workload=conv)
+
+Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
+
+</details>
+
+<details open>
+<summary>Yapılandırılmış çıktı · 8192 tokens</summary>
+
+[![Yapılandırılmış çıktı · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)
+
+Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s
+
+</details>
+
+<details>
+<summary>Düzyazı · 1200 tokens</summary>
+
+[![Düzyazı · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
+
+Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
+
+</details>
+
 ## Yerel başlatma
 
 Linux arşivini resmî sayfadan veya GitHub Releases üzerinden indirin. Kurulumdan önce sözleşmeyi okuyun, arşivin SHA-256 değerini doğrulayın ve arşivi açın. Model ağırlıkları ayrı sağlanır. Uyumlu NVIDIA sürücüsü ve listelenen sistem kitaplıkları gerekir. bin ile lib klasörlerini yan yana tutun.

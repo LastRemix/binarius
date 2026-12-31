@@ -20,6 +20,37 @@ RTX 5090 で端末と API からの推論を確認しました。RTX 20、30、4
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## 生成速度 · Qwen4-35B-A3B
+
+RTX 5090 1枚で各タスクを2回実行した平均値（2026年12月14日）。モデルパッケージは異なります。リリース前の測定です。 [各回の結果を比較](https://binarius.ai/benchmarks/)
+
+<details>
+<summary>会話 · 1200 tokens</summary>
+
+[![会話 · Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s](docs/assets/speed-0.svg)](https://binarius.ai/benchmarks/?workload=conv)
+
+Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
+
+</details>
+
+<details open>
+<summary>構造化出力 · 8192 tokens</summary>
+
+[![構造化出力 · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)
+
+Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s
+
+</details>
+
+<details>
+<summary>散文 · 1200 tokens</summary>
+
+[![散文 · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
+
+Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
+
+</details>
+
 ## ローカルで起動する
 
 公式の配布ページまたは GitHub Releases から Linux 版を入手してください。インストール前に契約を読み、アーカイブの SHA-256 を照合してから展開します。モデルの重みは別途必要です。対応する NVIDIA ドライバーと一覧にあるシステムライブラリを用意し、bin と lib は同じ親ディレクトリに置いてください。

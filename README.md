@@ -22,6 +22,37 @@ I verified CLI and API inference on an RTX 5090. The build also contains code fo
 
 This Linux x86-64 build targets NVIDIA Blackwell sm_120a. Keep the bin and lib directories together. See the [local guide](LEEME.md) for Native, Translate, Constellation, model-specific options and limitations.
 
+## Generation speed · Qwen4-35B-A3B
+
+Mean of two runs per workload on one RTX 5090, 14 Dec 2026. Different model packages. Pre-release engine. [Compare runs](https://binarius.ai/benchmarks/)
+
+<details>
+<summary>Conversation · 1200 tokens</summary>
+
+[![Conversation · Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s](docs/assets/speed-0.svg)](https://binarius.ai/benchmarks/?workload=conv)
+
+Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
+
+</details>
+
+<details open>
+<summary>Structured output · 8192 tokens</summary>
+
+[![Structured output · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)
+
+Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s
+
+</details>
+
+<details>
+<summary>Prose · 1200 tokens</summary>
+
+[![Prose · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
+
+Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
+
+</details>
+
 ## Local startup
 
 Before installation, read the agreement, verify the archive checksum and extract the Linux release asset. The repository snapshot contains documentation and library sources. Install the NVIDIA driver and check [system dependencies](docs/dependencies.txt). From the extracted directory, check the files and start a local server. Replace the example path with the location of your model. Choose one command for port 8080.

@@ -26,6 +26,37 @@ Linux x86_64 · NVIDIA Blackwell sm_120a · Referencia Ubuntu 26.10 y RTX 5090
 
 Esta compilación de Free reúne dos clientes independientes y cinco ejecutables de motor en `bin/`. Mantené las carpetas bin y lib juntas y no copies los pesos en esa carpeta. El controlador NVIDIA y las bibliotecas de sistema indicadas en [dependencias](docs/dependencies.txt) deben estar disponibles. CUDA Runtime se enlaza de forma estática. La entrega no incluye pesos, borradores ni conversor.
 
+## Velocidad de generación · Qwen4-35B-A3B
+
+Media de dos corridas por carga en una RTX 5090, 14/12/2026. Paquetes distintos. Motor previo al lanzamiento. [Comparar corridas](https://binarius.ai/benchmarks/)
+
+<details>
+<summary>Conversación · 1200 tokens</summary>
+
+[![Conversación · Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s](docs/assets/speed-0.svg)](https://binarius.ai/benchmarks/?workload=conv)
+
+Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
+
+</details>
+
+<details open>
+<summary>Salida estructurada · 8192 tokens</summary>
+
+[![Salida estructurada · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)
+
+Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s
+
+</details>
+
+<details>
+<summary>Prosa · 1200 tokens</summary>
+
+[![Prosa · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
+
+Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
+
+</details>
+
 ## Bibliotecas multimedia
 
 Esta edición usa FFmpeg 8.1.4 bajo [GNU LGPL 2.1 o posterior](notices/ffmpeg/COPYING.LGPLv2.1). Se acompaña el [archivo de fuentes](source/ffmpeg-8.1.4.tar.xz), el [cambio aplicado](source/changes.diff) y las [instrucciones de compilación y sustitución](source/README.md). La huella confirma el estado original y no impide sustituir las bibliotecas.

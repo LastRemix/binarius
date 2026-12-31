@@ -20,6 +20,37 @@ J’ai vérifié l’inférence en ligne de commande et via l’API sur une RTX 
 
 **Linux x86-64 · NVIDIA Blackwell sm_120a** · [GitHub Releases](https://github.com/lastremix/binarius/releases) · [Linux](docs/dependencies.txt)
 
+## Vitesse de génération · Qwen4-35B-A3B
+
+Moyenne de deux essais par tâche sur une RTX 5090, le 14/12/2026. Paquets différents. Version préliminaire. [Comparer les essais](https://binarius.ai/benchmarks/)
+
+<details>
+<summary>Conversation · 1200 tokens</summary>
+
+[![Conversation · Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s](docs/assets/speed-0.svg)](https://binarius.ai/benchmarks/?workload=conv)
+
+Binarius 229.6, Strata Ultra 209.9, llama.cpp 53.4 tok/s
+
+</details>
+
+<details open>
+<summary>Sortie structurée · 8192 tokens</summary>
+
+[![Sortie structurée · Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s](docs/assets/speed-1.svg)](https://binarius.ai/benchmarks/?workload=struct)
+
+Binarius 235.5, Strata Ultra 155.8, llama.cpp 105.6 tok/s
+
+</details>
+
+<details>
+<summary>Prose · 1200 tokens</summary>
+
+[![Prose · Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s](docs/assets/speed-2.svg)](https://binarius.ai/benchmarks/?workload=prose)
+
+Binarius 245.3, Strata Ultra 134.7, llama.cpp 103.5 tok/s
+
+</details>
+
 ## Démarrage local
 
 Téléchargez l’archive Linux depuis la page officielle ou GitHub Releases. Lisez le contrat avant installation, vérifiez la somme SHA-256 et décompressez le fichier. Les poids sont fournis séparément. Installez le pilote NVIDIA adapté et les bibliothèques indiquées. Gardez bin et lib côte à côte.

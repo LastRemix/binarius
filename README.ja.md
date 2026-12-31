@@ -8,6 +8,21 @@
   <a href="#ローカルで起動する"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ GitHub でスターを付ける</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Discord に参加する</a></p>
+
+<p align="center">
+<a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
+<a href="#looped"><img src="docs/assets/features/looped.svg" width="100%" alt="Looped"></a>
+<a href="#remix"><img src="docs/assets/features/remix.svg" width="100%" alt="Remix"></a>
+<a href="#uncensor"><img src="docs/assets/features/uncensor.svg" width="100%" alt="Uncensor"></a>
+<a href="#translate"><img src="docs/assets/features/translate.svg" width="100%" alt="Translate"></a>
+<a href="#flow"><img src="docs/assets/features/flow.svg" width="100%" alt="Flow"></a>
+<a href="#constellation"><img src="docs/assets/features/constellation.svg" width="100%" alt="Constellation"></a>
+<a href="#ressonance"><img src="docs/assets/features/ressonance.svg" width="100%" alt="Ressonance"></a>
+<a href="#nitro"><img src="docs/assets/features/nitro.svg" width="100%" alt="Nitro"></a>
+<a href="#self-destruct"><img src="docs/assets/features/self-destruct.svg" width="100%" alt="Self-destruct"></a>
+</p>
+
 # Binarius Inferer v1 · Linux でのローカル LLM 推論
 
 CUDA を使い、NVIDIA GPU で GGUF と `.binarius` のモデルを実行できます。[CLI](https://github.com/lastremix/binarius-cli) からローカルサーバーを起動し、API 経由でチャットの応答をストリーミングで受け取れます。
@@ -183,3 +198,67 @@ curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
 本ページは概要です。英語版とスペイン語版の契約およびライブラリの差し替え手順をご確認ください。
 
 [English](BINARY-LICENSE.md) · [Español](LICENCIA-BINARIA.md) · [CLI · MIT](notices/cli/LICENSE) · [FFmpeg 8.1.4 · LGPL 2.1+](source/README.md) · [CUDA](notices/CUDA-EULA.txt) · [Apache 2.0](notices/ORIGINS.md) · [©](notices/INDEX.md)
+
+## Binarius の機能
+
+プレビューです。コマンドには対応するバージョンとローカルファイルが必要です。安定版には一部のモードが含まれない場合があります。
+
+Remix と Linux のコーディネーターには環境変数 `BINARIUS_COORDINATOR_KEY` を設定してください。Remix は `127.0.0.1` にのみ接続します。既定値は `127.0.0.1:8181` です。
+
+### Infinity
+
+Desktop のプレビューです。チャットでタスクを開始し、計画と結果を確認して、中断したところから作業を再開できます。
+
+### Looped
+
+対応モデルの指定範囲の層を繰り返します。
+
+`binarius looped glm-5090 1:3:2`
+
+### Remix
+
+メッセージに合うモデルをルーターが選択します。
+
+`binarius remix "Hello" --route`
+
+### Uncensor
+
+モデルの提供時に対応する方向ファイルを適用します。
+
+`binarius uncensor demo direction.bin`
+
+### Translate
+
+ローカルエンジンで GGUF ファイルを直接提供します。
+
+`binarius translate model.gguf`
+
+### Flow
+
+Flow 対応サーバーで必要に応じて重みを読み込みます。実験的な機能です。
+
+`binarius flow hf://owner/repo/model.gguf`
+
+### Constellation
+
+複数のマシンで分散推論を調整します。
+
+`binarius constellation constellation.json`
+
+### Ressonance
+
+複数の推論サーバーを連携させます。実験的な機能です。
+
+`binarius ressonance ressonance.json`
+
+### Nitro
+
+対応するドラフトモデルを使って投機的デコードを行います。
+
+`binarius nitro qwen4 draft.gguf --nitro 4`
+
+### Self-destruct
+
+CLI 1.2 のプレビューです。削除せずにエイリアスのデータベースの場所と登録件数を確認します。
+
+`binarius self-destruct --dry-run`

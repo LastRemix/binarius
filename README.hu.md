@@ -8,6 +8,21 @@
   <a href="#helyi-indítás"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ Csillagozd meg a Binariust a GitHubon</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Csatlakozz a Discordhoz</a></p>
+
+<p align="center">
+<a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
+<a href="#looped"><img src="docs/assets/features/looped.svg" width="100%" alt="Looped"></a>
+<a href="#remix"><img src="docs/assets/features/remix.svg" width="100%" alt="Remix"></a>
+<a href="#uncensor"><img src="docs/assets/features/uncensor.svg" width="100%" alt="Uncensor"></a>
+<a href="#translate"><img src="docs/assets/features/translate.svg" width="100%" alt="Translate"></a>
+<a href="#flow"><img src="docs/assets/features/flow.svg" width="100%" alt="Flow"></a>
+<a href="#constellation"><img src="docs/assets/features/constellation.svg" width="100%" alt="Constellation"></a>
+<a href="#ressonance"><img src="docs/assets/features/ressonance.svg" width="100%" alt="Ressonance"></a>
+<a href="#nitro"><img src="docs/assets/features/nitro.svg" width="100%" alt="Nitro"></a>
+<a href="#self-destruct"><img src="docs/assets/features/self-destruct.svg" width="100%" alt="Self-destruct"></a>
+</p>
+
 # Binarius Inferer v1 · Helyi LLM-futtatás Linuxon
 
 Futtass GGUF és `.binarius` modelleket NVIDIA GPU-kon CUDA segítségével. A [CLI](https://github.com/lastremix/binarius-cli) használatával helyi kiszolgálót indíthatsz, és az API-n keresztül folyamatosan fogadhatod a válaszokat.
@@ -183,3 +198,67 @@ Saját telepítések, biztonsági másolatok és privát konténerek engedélyez
 Ez tájékoztató összefoglaló. A teljes szerződés angolul és spanyolul érhető el a könyvtárak cseréjére vonatkozó útmutató mellett.
 
 [English](BINARY-LICENSE.md) · [Español](LICENCIA-BINARIA.md) · [CLI · MIT](notices/cli/LICENSE) · [FFmpeg 8.1.4 · LGPL 2.1+](source/README.md) · [CUDA](notices/CUDA-EULA.txt) · [Apache 2.0](notices/ORIGINS.md) · [©](notices/INDEX.md)
+
+## A Binarius funkciói
+
+Előzetes. A parancsokhoz kompatibilis verzió és helyi fájlok szükségesek. A stabil telepítőből egyes módok hiányozhatnak.
+
+A Remix és a Linux-koordinátorok használatához állítsd be a `BINARIUS_COORDINATOR_KEY` környezeti változót. A Remix csak a `127.0.0.1` címhez kapcsolódik, alapértelmezés szerint a `127.0.0.1:8181` címen.
+
+### Infinity
+
+Desktop-előzetes. Indíts feladatot a csevegésben, kövesd a tervet, ellenőrizd az eredményt, majd folytasd a munkát.
+
+### Looped
+
+Ismételj meg egy rétegtartományt egy kompatibilis modellben.
+
+`binarius looped glm-5090 1:3:2`
+
+### Remix
+
+Bízd az üzenethez tartozó modell kiválasztását az útválasztóra.
+
+`binarius remix "Hello" --route`
+
+### Uncensor
+
+Alkalmazz kompatibilis irányfájlt a modell kiszolgálásakor.
+
+`binarius uncensor demo direction.bin`
+
+### Translate
+
+Szolgálj ki egy GGUF-fájlt közvetlenül a helyi motorral.
+
+`binarius translate model.gguf`
+
+### Flow
+
+Töltsd be a súlyokat igény szerint egy Flow-kompatibilis kiszolgálón. Kísérleti funkció.
+
+`binarius flow hf://owner/repo/model.gguf`
+
+### Constellation
+
+Hangold össze a következtetést több gépen.
+
+`binarius constellation constellation.json`
+
+### Ressonance
+
+Hangolj össze több következtetési kiszolgálót. Kísérleti funkció.
+
+`binarius ressonance ressonance.json`
+
+### Nitro
+
+Használj kompatibilis segédmodellt a spekulatív dekódoláshoz.
+
+`binarius nitro qwen4 draft.gguf --nitro 4`
+
+### Self-destruct
+
+A CLI 1.2 előzetese. Ellenőrizd az álnevek adatbázisát és a bejegyzések számát törlés nélkül.
+
+`binarius self-destruct --dry-run`

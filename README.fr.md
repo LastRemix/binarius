@@ -8,6 +8,21 @@
   <a href="#démarrage-local"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ Donnez une étoile à Binarius sur GitHub</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Rejoignez notre Discord</a></p>
+
+<p align="center">
+<a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
+<a href="#looped"><img src="docs/assets/features/looped.svg" width="100%" alt="Looped"></a>
+<a href="#remix"><img src="docs/assets/features/remix.svg" width="100%" alt="Remix"></a>
+<a href="#uncensor"><img src="docs/assets/features/uncensor.svg" width="100%" alt="Uncensor"></a>
+<a href="#translate"><img src="docs/assets/features/translate.svg" width="100%" alt="Translate"></a>
+<a href="#flow"><img src="docs/assets/features/flow.svg" width="100%" alt="Flow"></a>
+<a href="#constellation"><img src="docs/assets/features/constellation.svg" width="100%" alt="Constellation"></a>
+<a href="#ressonance"><img src="docs/assets/features/ressonance.svg" width="100%" alt="Ressonance"></a>
+<a href="#nitro"><img src="docs/assets/features/nitro.svg" width="100%" alt="Nitro"></a>
+<a href="#self-destruct"><img src="docs/assets/features/self-destruct.svg" width="100%" alt="Self-destruct"></a>
+</p>
+
 # Binarius Inferer v1 · Inférence locale de LLM sous Linux
 
 Exécutez des modèles GGUF et `.binarius` sur des GPU NVIDIA avec CUDA. Lancez un serveur local avec la [CLI](https://github.com/lastremix/binarius-cli) et recevez les réponses du chat en continu via l’API.
@@ -183,3 +198,67 @@ Les installations pour votre usage, les sauvegardes et les conteneurs privés so
 Ce résumé est indicatif. Consultez le contrat en anglais ou en espagnol et les instructions de remplacement des bibliothèques.
 
 [English](BINARY-LICENSE.md) · [Español](LICENCIA-BINARIA.md) · [CLI · MIT](notices/cli/LICENSE) · [FFmpeg 8.1.4 · LGPL 2.1+](source/README.md) · [CUDA](notices/CUDA-EULA.txt) · [Apache 2.0](notices/ORIGINS.md) · [©](notices/INDEX.md)
+
+## Les fonctions de Binarius
+
+Aperçu. Les commandes nécessitent une version compatible et des fichiers locaux. La version stable peut ne pas inclure tous les modes.
+
+Pour Remix et les coordinateurs Linux, définissez la variable d’environnement `BINARIUS_COORDINATOR_KEY`. Remix se connecte uniquement à `127.0.0.1`, par défaut à `127.0.0.1:8181`.
+
+### Infinity
+
+Aperçu de Desktop. Lancez une tâche dans le chat, suivez le plan, vérifiez le résultat et reprenez le travail plus tard.
+
+### Looped
+
+Répétez un ensemble de couches sur un modèle compatible.
+
+`binarius looped glm-5090 1:3:2`
+
+### Remix
+
+Laissez le routeur choisir un modèle pour votre message.
+
+`binarius remix "Hello" --route`
+
+### Uncensor
+
+Appliquez un fichier de direction compatible au lancement du serveur.
+
+`binarius uncensor demo direction.bin`
+
+### Translate
+
+Servez un fichier GGUF directement avec le moteur local.
+
+`binarius translate model.gguf`
+
+### Flow
+
+Chargez les poids à la demande sur un serveur compatible avec Flow. Expérimental.
+
+`binarius flow hf://owner/repo/model.gguf`
+
+### Constellation
+
+Coordonnez l’inférence sur plusieurs machines.
+
+`binarius constellation constellation.json`
+
+### Ressonance
+
+Coordonnez plusieurs serveurs d’inférence. Expérimental.
+
+`binarius ressonance ressonance.json`
+
+### Nitro
+
+Utilisez un modèle auxiliaire compatible pour le décodage spéculatif.
+
+`binarius nitro qwen4 draft.gguf --nitro 4`
+
+### Self-destruct
+
+Aperçu de la CLI 1.2. Consultez le chemin de la base des alias et le nombre d’entrées sans rien supprimer.
+
+`binarius self-destruct --dry-run`

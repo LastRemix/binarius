@@ -8,6 +8,21 @@
   <a href="#本地启动"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ 在 GitHub 上点星</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">加入 Discord</a></p>
+
+<p align="center">
+<a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
+<a href="#looped"><img src="docs/assets/features/looped.svg" width="100%" alt="Looped"></a>
+<a href="#remix"><img src="docs/assets/features/remix.svg" width="100%" alt="Remix"></a>
+<a href="#uncensor"><img src="docs/assets/features/uncensor.svg" width="100%" alt="Uncensor"></a>
+<a href="#translate"><img src="docs/assets/features/translate.svg" width="100%" alt="Translate"></a>
+<a href="#flow"><img src="docs/assets/features/flow.svg" width="100%" alt="Flow"></a>
+<a href="#constellation"><img src="docs/assets/features/constellation.svg" width="100%" alt="Constellation"></a>
+<a href="#ressonance"><img src="docs/assets/features/ressonance.svg" width="100%" alt="Ressonance"></a>
+<a href="#nitro"><img src="docs/assets/features/nitro.svg" width="100%" alt="Nitro"></a>
+<a href="#self-destruct"><img src="docs/assets/features/self-destruct.svg" width="100%" alt="Self-destruct"></a>
+</p>
+
 # Binarius Inferer v1 · 在 Linux 上进行本地 LLM 推理
 
 通过 CUDA 在 NVIDIA GPU 上运行 GGUF 和 `.binarius` 模型。使用 [CLI](https://github.com/lastremix/binarius-cli) 启动本地服务器，通过 API 流式接收聊天回复。
@@ -183,3 +198,67 @@ curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
 本页仅为摘要。请参阅英文或西班牙文协议以及库替换说明。
 
 [English](BINARY-LICENSE.md) · [Español](LICENCIA-BINARIA.md) · [CLI · MIT](notices/cli/LICENSE) · [FFmpeg 8.1.4 · LGPL 2.1+](source/README.md) · [CUDA](notices/CUDA-EULA.txt) · [Apache 2.0](notices/ORIGINS.md) · [©](notices/INDEX.md)
+
+## Binarius 功能
+
+功能预览。命令需要兼容的版本和本地文件。稳定版可能不包含所有模式。
+
+使用 Remix 和 Linux 协调器前，请设置环境变量 `BINARIUS_COORDINATOR_KEY`。Remix 只连接到 `127.0.0.1`，默认地址为 `127.0.0.1:8181`。
+
+### Infinity
+
+Desktop 预览。在聊天中启动任务、跟踪计划、检查结果，并从上次中断的地方继续工作。
+
+### Looped
+
+在兼容模型中重复指定范围的层。
+
+`binarius looped glm-5090 1:3:2`
+
+### Remix
+
+由路由器为消息选择模型。
+
+`binarius remix "Hello" --route`
+
+### Uncensor
+
+提供模型服务时应用兼容的方向文件。
+
+`binarius uncensor demo direction.bin`
+
+### Translate
+
+使用本地引擎直接提供 GGUF 文件服务。
+
+`binarius translate model.gguf`
+
+### Flow
+
+在支持 Flow 的服务器上按需加载权重。实验性功能。
+
+`binarius flow hf://owner/repo/model.gguf`
+
+### Constellation
+
+协调多台计算机上的分布式推理。
+
+`binarius constellation constellation.json`
+
+### Ressonance
+
+协调多个推理服务器。实验性功能。
+
+`binarius ressonance ressonance.json`
+
+### Nitro
+
+使用兼容的草稿模型进行推测解码。
+
+`binarius nitro qwen4 draft.gguf --nitro 4`
+
+### Self-destruct
+
+CLI 1.2 预览。查看别名数据库的路径和记录数，不会删除任何内容。
+
+`binarius self-destruct --dry-run`

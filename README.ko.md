@@ -8,6 +8,21 @@
   <a href="#로컬-실행"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ GitHub에서 별표 누르기</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Discord 참여하기</a></p>
+
+<p align="center">
+<a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
+<a href="#looped"><img src="docs/assets/features/looped.svg" width="100%" alt="Looped"></a>
+<a href="#remix"><img src="docs/assets/features/remix.svg" width="100%" alt="Remix"></a>
+<a href="#uncensor"><img src="docs/assets/features/uncensor.svg" width="100%" alt="Uncensor"></a>
+<a href="#translate"><img src="docs/assets/features/translate.svg" width="100%" alt="Translate"></a>
+<a href="#flow"><img src="docs/assets/features/flow.svg" width="100%" alt="Flow"></a>
+<a href="#constellation"><img src="docs/assets/features/constellation.svg" width="100%" alt="Constellation"></a>
+<a href="#ressonance"><img src="docs/assets/features/ressonance.svg" width="100%" alt="Ressonance"></a>
+<a href="#nitro"><img src="docs/assets/features/nitro.svg" width="100%" alt="Nitro"></a>
+<a href="#self-destruct"><img src="docs/assets/features/self-destruct.svg" width="100%" alt="Self-destruct"></a>
+</p>
+
 # Binarius Inferer v1 · Linux에서 로컬 LLM 추론
 
 CUDA를 사용해 NVIDIA GPU에서 GGUF 및 `.binarius` 모델을 실행하세요. [CLI](https://github.com/lastremix/binarius-cli)로 로컬 서버를 시작하고 API를 통해 채팅 응답을 스트리밍으로 받을 수 있습니다.
@@ -183,3 +198,67 @@ curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
 이 안내는 요약입니다. 영어와 스페인어 계약서 및 라이브러리 교체 지침을 확인하세요.
 
 [English](BINARY-LICENSE.md) · [Español](LICENCIA-BINARIA.md) · [CLI · MIT](notices/cli/LICENSE) · [FFmpeg 8.1.4 · LGPL 2.1+](source/README.md) · [CUDA](notices/CUDA-EULA.txt) · [Apache 2.0](notices/ORIGINS.md) · [©](notices/INDEX.md)
+
+## Binarius 기능
+
+미리 보기입니다. 명령어를 사용하려면 호환 버전과 로컬 파일이 필요합니다. 안정 버전에는 일부 모드가 없을 수 있습니다.
+
+Remix와 Linux 코디네이터를 사용하려면 환경 변수 `BINARIUS_COORDINATOR_KEY`를 설정하세요. Remix는 `127.0.0.1`에만 연결하며 기본 주소는 `127.0.0.1:8181`입니다.
+
+### Infinity
+
+Desktop 미리 보기입니다. 채팅에서 작업을 시작하고 계획과 결과를 확인한 후 중단한 지점부터 다시 시작할 수 있습니다.
+
+### Looped
+
+호환 모델의 지정된 레이어 구간을 반복합니다.
+
+`binarius looped glm-5090 1:3:2`
+
+### Remix
+
+라우터가 메시지에 맞는 모델을 선택합니다.
+
+`binarius remix "Hello" --route`
+
+### Uncensor
+
+모델을 제공할 때 호환되는 방향 파일을 적용합니다.
+
+`binarius uncensor demo direction.bin`
+
+### Translate
+
+로컬 엔진으로 GGUF 파일을 직접 제공합니다.
+
+`binarius translate model.gguf`
+
+### Flow
+
+Flow 지원 서버에서 필요할 때 가중치를 불러옵니다. 실험 기능입니다.
+
+`binarius flow hf://owner/repo/model.gguf`
+
+### Constellation
+
+여러 컴퓨터에서 분산 추론을 조정합니다.
+
+`binarius constellation constellation.json`
+
+### Ressonance
+
+여러 추론 서버를 조정합니다. 실험 기능입니다.
+
+`binarius ressonance ressonance.json`
+
+### Nitro
+
+호환되는 초안 모델로 추측 디코딩을 수행합니다.
+
+`binarius nitro qwen4 draft.gguf --nitro 4`
+
+### Self-destruct
+
+CLI 1.2 미리 보기입니다. 삭제하지 않고 별칭 데이터베이스의 경로와 항목 수를 확인합니다.
+
+`binarius self-destruct --dry-run`

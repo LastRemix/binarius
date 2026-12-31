@@ -8,6 +8,21 @@
   <a href="#yerel-başlatma"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ GitHub’da yıldız verin</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Discord’a katılın</a></p>
+
+<p align="center">
+<a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
+<a href="#looped"><img src="docs/assets/features/looped.svg" width="100%" alt="Looped"></a>
+<a href="#remix"><img src="docs/assets/features/remix.svg" width="100%" alt="Remix"></a>
+<a href="#uncensor"><img src="docs/assets/features/uncensor.svg" width="100%" alt="Uncensor"></a>
+<a href="#translate"><img src="docs/assets/features/translate.svg" width="100%" alt="Translate"></a>
+<a href="#flow"><img src="docs/assets/features/flow.svg" width="100%" alt="Flow"></a>
+<a href="#constellation"><img src="docs/assets/features/constellation.svg" width="100%" alt="Constellation"></a>
+<a href="#ressonance"><img src="docs/assets/features/ressonance.svg" width="100%" alt="Ressonance"></a>
+<a href="#nitro"><img src="docs/assets/features/nitro.svg" width="100%" alt="Nitro"></a>
+<a href="#self-destruct"><img src="docs/assets/features/self-destruct.svg" width="100%" alt="Self-destruct"></a>
+</p>
+
 # Binarius Inferer v1 · Linux üzerinde yerel LLM çıkarımı
 
 GGUF ve `.binarius` modellerini NVIDIA GPU’larda CUDA ile çalıştırın. [CLI](https://github.com/lastremix/binarius-cli) üzerinden yerel bir sunucu başlatın ve sohbet yanıtlarını API üzerinden akış halinde alın.
@@ -183,3 +198,67 @@ Kendi kurulumlarınıza, yedeklerinize ve özel konteynerlerinize izin verilir. 
 Bu özet bilgi amaçlıdır. İngilizce ve İspanyolca sözleşmeye ve kitaplık değiştirme talimatlarına aşağıdan ulaşabilirsiniz.
 
 [English](BINARY-LICENSE.md) · [Español](LICENCIA-BINARIA.md) · [CLI · MIT](notices/cli/LICENSE) · [FFmpeg 8.1.4 · LGPL 2.1+](source/README.md) · [CUDA](notices/CUDA-EULA.txt) · [Apache 2.0](notices/ORIGINS.md) · [©](notices/INDEX.md)
+
+## Binarius özellikleri
+
+Önizleme. Komutlar uyumlu bir sürüm ve yerel dosyalar gerektirir. Kararlı sürüm tüm modları içermeyebilir.
+
+Remix ve Linux koordinatörleri için `BINARIUS_COORDINATOR_KEY` ortam değişkenini ayarlayın. Remix yalnızca `127.0.0.1` adresine bağlanır. Varsayılan adres `127.0.0.1:8181` olarak ayarlanmıştır.
+
+### Infinity
+
+Desktop önizlemesi. Sohbette bir görev başlatın, planı izleyin, sonucu inceleyin ve kaldığınız yerden devam edin.
+
+### Looped
+
+Uyumlu bir modelde belirli bir katman aralığını tekrarlayın.
+
+`binarius looped glm-5090 1:3:2`
+
+### Remix
+
+Mesajınız için modeli yönlendirici seçsin.
+
+`binarius remix "Hello" --route`
+
+### Uncensor
+
+Modeli sunarken uyumlu bir yön dosyası uygulayın.
+
+`binarius uncensor demo direction.bin`
+
+### Translate
+
+GGUF dosyasını doğrudan yerel motorla sunun.
+
+`binarius translate model.gguf`
+
+### Flow
+
+Flow uyumlu bir sunucuda ağırlıkları gerektiğinde yükleyin. Deneysel.
+
+`binarius flow hf://owner/repo/model.gguf`
+
+### Constellation
+
+Çıkarımı birden fazla makinede koordine edin.
+
+`binarius constellation constellation.json`
+
+### Ressonance
+
+Birden fazla çıkarım sunucusunu koordine edin. Deneysel.
+
+`binarius ressonance ressonance.json`
+
+### Nitro
+
+Spekülatif kod çözme için uyumlu bir taslak model kullanın.
+
+`binarius nitro qwen4 draft.gguf --nitro 4`
+
+### Self-destruct
+
+CLI 1.2 önizlemesi. Takma ad veritabanının yolunu ve kayıt sayısını hiçbir şeyi silmeden inceleyin.
+
+`binarius self-destruct --dry-run`

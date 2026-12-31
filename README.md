@@ -8,6 +8,21 @@
   <a href="#local-startup"><img height="28" alt="Model GGUF" src="docs/assets/badge-gguf.svg"></a>
 </p>
 
+<p align="center"><a href="https://github.com/LastRemix/binarius"><strong>★ Star Binarius on GitHub</strong></a> &nbsp; · &nbsp; <a href="https://discord.gg/VUFTh97VzU">Join our Discord</a></p>
+
+<p align="center">
+<a href="#infinity"><img src="docs/assets/features/infinity.svg" width="100%" alt="Infinity"></a>
+<a href="#looped"><img src="docs/assets/features/looped.svg" width="100%" alt="Looped"></a>
+<a href="#remix"><img src="docs/assets/features/remix.svg" width="100%" alt="Remix"></a>
+<a href="#uncensor"><img src="docs/assets/features/uncensor.svg" width="100%" alt="Uncensor"></a>
+<a href="#translate"><img src="docs/assets/features/translate.svg" width="100%" alt="Translate"></a>
+<a href="#flow"><img src="docs/assets/features/flow.svg" width="100%" alt="Flow"></a>
+<a href="#constellation"><img src="docs/assets/features/constellation.svg" width="100%" alt="Constellation"></a>
+<a href="#ressonance"><img src="docs/assets/features/ressonance.svg" width="100%" alt="Ressonance"></a>
+<a href="#nitro"><img src="docs/assets/features/nitro.svg" width="100%" alt="Nitro"></a>
+<a href="#self-destruct"><img src="docs/assets/features/self-destruct.svg" width="100%" alt="Self-destruct"></a>
+</p>
+
 # Local LLM inference on Linux
 
 Run GGUF and `.binarius` models on NVIDIA GPUs with CUDA. Use the [CLI](https://github.com/lastremix/binarius-cli) to start a local server and stream chat responses through the API.
@@ -189,3 +204,67 @@ Get the engine binary from GitHub Releases or the official download page identif
 Free covers noncommercial personal, educational and research use, plus internal business evaluation outside production with no service to third parties. It includes all features without licensing limits on GPUs or nodes. Supporter is an optional USD 10 monthly contribution with the same permissions.
 
 The [binary terms](BINARY-LICENSE.md) allow your own installations, backups and private containers. Public distribution of the engine binary is reserved to the official channel. For Enterprise, contact [Contact@lastremix.com](mailto:Contact@lastremix.com?subject=Binarius%20Enterprise). This overview does not grant rights or replace the binary agreement or third-party terms.
+
+## Inside Binarius
+
+Feature preview. Commands require a compatible build and local files. The stable installer may not include every mode.
+
+Set `BINARIUS_COORDINATOR_KEY` in your environment for Remix and the Linux coordinators. Remix only connects to `127.0.0.1`, by default on `127.0.0.1:8181`.
+
+### Infinity
+
+Desktop preview. Start a task in chat, follow its plan and review the result. Resume where you left off.
+
+### Looped
+
+Repeat a range of layers on a compatible model.
+
+`binarius looped glm-5090 1:3:2`
+
+### Remix
+
+Let the router choose a model for your message.
+
+`binarius remix "Hello" --route`
+
+### Uncensor
+
+Apply a compatible direction file when serving a model.
+
+`binarius uncensor demo direction.bin`
+
+### Translate
+
+Serve a GGUF file directly with the local engine.
+
+`binarius translate model.gguf`
+
+### Flow
+
+Load weights on demand with a Flow-enabled server. Experimental.
+
+`binarius flow hf://owner/repo/model.gguf`
+
+### Constellation
+
+Coordinate inference across machines.
+
+`binarius constellation constellation.json`
+
+### Ressonance
+
+Coordinate multiple inference servers. Experimental.
+
+`binarius ressonance ressonance.json`
+
+### Nitro
+
+Use a compatible draft model for speculative decoding.
+
+`binarius nitro qwen4 draft.gguf --nitro 4`
+
+### Self-destruct
+
+CLI 1.2 preview. Inspect the alias registry and count without deleting anything.
+
+`binarius self-destruct --dry-run`

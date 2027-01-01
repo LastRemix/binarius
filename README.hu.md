@@ -207,6 +207,8 @@ A Remix és a Linux-koordinátorok használatához állítsd be a `BINARIUS_COOR
 
 ### Infinity
 
+[CLI 1.2 előzetes](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [Stabil CLI 1.1](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+
 Desktop-előzetes. Indíts feladatot a csevegésben, kövesd a tervet, ellenőrizd az eredményt, majd folytasd a munkát.
 
 ### Looped

@@ -207,6 +207,8 @@ curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
 
 ### Infinity
 
+[CLI 1.2 预览版](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [CLI 1.1 稳定版](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+
 Desktop 预览。在聊天中启动任务、跟踪计划、检查结果，并从上次中断的地方继续工作。
 
 ### Looped

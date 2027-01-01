@@ -207,6 +207,8 @@ Pour Remix et les coordinateurs Linux, définissez la variable d’environnement
 
 ### Infinity
 
+[Aperçu de la CLI 1.2](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [CLI 1.1 stable](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+
 Aperçu de Desktop. Lancez une tâche dans le chat, suivez le plan, vérifiez le résultat et reprenez le travail plus tard.
 
 ### Looped

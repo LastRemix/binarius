@@ -207,6 +207,8 @@ Remix와 Linux 코디네이터를 사용하려면 환경 변수 `BINARIUS_COORDI
 
 ### Infinity
 
+[CLI 1.2 미리 보기](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [CLI 1.1 안정 버전](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+
 Desktop 미리 보기입니다. 채팅에서 작업을 시작하고 계획과 결과를 확인한 후 중단한 지점부터 다시 시작할 수 있습니다.
 
 ### Looped

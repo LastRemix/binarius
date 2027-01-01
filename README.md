@@ -213,6 +213,8 @@ Set `BINARIUS_COORDINATOR_KEY` in your environment for Remix and the Linux coord
 
 ### Infinity
 
+[CLI 1.2 preview](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [Stable CLI 1.1](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+
 Desktop preview. Start a task in chat, follow its plan and review the result. Resume where you left off.
 
 ### Looped

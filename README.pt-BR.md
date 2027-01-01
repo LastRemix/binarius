@@ -207,6 +207,8 @@ Defina a variável de ambiente `BINARIUS_COORDINATOR_KEY` para o Remix e os coor
 
 ### Infinity
 
+[Prévia da CLI 1.2](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [CLI 1.1 estável](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+
 Prévia do Desktop. Inicie uma tarefa no chat, acompanhe o plano, confira o resultado e retome o trabalho depois.
 
 ### Looped

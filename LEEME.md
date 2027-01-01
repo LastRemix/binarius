@@ -225,6 +225,8 @@ Definí `BINARIUS_COORDINATOR_KEY` en el entorno para Remix y los coordinadores 
 
 ### Infinity
 
+[Vista previa de la CLI 1.2](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [CLI 1.1 estable](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+
 Adelanto de Desktop. Iniciá una tarea desde el chat, seguí el plan, revisá el resultado y retomá el trabajo.
 
 ### Looped

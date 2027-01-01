@@ -207,6 +207,8 @@ Remix と Linux のコーディネーターには環境変数 `BINARIUS_COORDINA
 
 ### Infinity
 
+[CLI 1.2 プレビュー版](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [CLI 1.1 安定版](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+
 Desktop のプレビューです。チャットでタスクを開始し、計画と結果を確認して、中断したところから作業を再開できます。
 
 ### Looped

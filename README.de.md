@@ -207,6 +207,8 @@ Setze für Remix und die Linux-Koordinatoren die Umgebungsvariable `BINARIUS_COO
 
 ### Infinity
 
+[CLI 1.2 Vorschau](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [CLI 1.1 stabil](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+
 Desktop-Vorschau. Starte eine Aufgabe im Chat, verfolge den Plan, prüfe das Ergebnis und setze die Arbeit später fort.
 
 ### Looped

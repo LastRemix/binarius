@@ -207,6 +207,8 @@ Remix ve Linux koordinatörleri için `BINARIUS_COORDINATOR_KEY` ortam değişke
 
 ### Infinity
 
+[CLI 1.2 önizleme](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [Kararlı CLI 1.1](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+
 Desktop önizlemesi. Sohbette bir görev başlatın, planı izleyin, sonucu inceleyin ve kaldığınız yerden devam edin.
 
 ### Looped

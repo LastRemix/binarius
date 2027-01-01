@@ -1,5 +1,7 @@
 # Constellation for GLM-5.3-Flash on Linux
 
+Run one model across GPUs on different computers. Splitting the work lets you use models that may be too large for a single machine.
+
 Run the local commands from the extracted package root. On each machine set `MODEL` to the absolute path of its local copy of the model before starting.
 
 The staged CLI splits one model at layer boundaries. Use the same build, same weights and same parameters at both ends. For a split GGUF, point each process at the first shard with the other shards alongside it. Device indices are local to each machine. A coordinator can run all stages locally or delegate its final stage to a second machine.

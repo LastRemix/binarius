@@ -201,66 +201,68 @@ curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
 
 ## Binarius の機能
 
-プレビューです。コマンドには対応するバージョンとローカルファイルが必要です。安定版には一部のモードが含まれない場合があります。
+対応するエンジンと必要なファイルを別途用意し、以下の例には CLI 1.2 プレビュー版を使ってください。Linux のコーディネーターと Remix 用のキーは自分で決め、ローカル環境で `BINARIUS_COORDINATOR_KEY` に設定します。Binarius はキーを発行しません。Remix の接続先はこのマシン内に限られ、既定のアドレスは `127.0.0.1:8181` です。
 
-Remix と Linux のコーディネーターには環境変数 `BINARIUS_COORDINATOR_KEY` を設定してください。Remix は `127.0.0.1` にのみ接続します。既定値は `127.0.0.1:8181` です。
+[CLI 1.2 preview](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [CLI 1.1 stable](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0) · [Docs EN](https://binarius.ai/docs/#features) · [Docs ES](https://binarius.ai/docs/es/#features)
 
 ### Infinity
 
-[CLI 1.2 プレビュー版](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [CLI 1.1 安定版](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+Infinity は計画を保持し、その計画に沿って目標の達成に向けて作業を続けます。CLI 1.2 プレビュー版では、ローカルでテキスト作業の計画を確認して承認し、保存した進捗をもとに作業を再開できます。
 
-Desktop のプレビューです。チャットでタスクを開始し、計画と結果を確認して、中断したところから作業を再開できます。
+`binarius infinity local "19 × 17?" --workdir ./task`
+
+[Infinity · EN / ES](https://github.com/LastRemix/binarius-cli/blob/main/docs/infinity.md)
 
 ### Looped
 
-対応モデルの指定範囲の層を繰り返します。
+Looped は同じ層のまとまりを繰り返し使い、パラメーターを増やさずに入力をより深く処理します。繰り返すたびに処理時間が延びます。
 
 `binarius looped glm-5090 1:3:2`
 
 ### Remix
 
-メッセージに合うモデルをルーターが選択します。
+Remix では複数のモデルが協力して計画を立て、1 つの回答を作成し、内容を確認します。`--route` を指定すると、モデルを 1 つだけ選びます。
 
-`binarius remix "Hello" --route`
+`binarius remix "Hello"`
 
 ### Uncensor
 
-モデルの提供時に対応する方向ファイルを適用します。
+Uncensor はモデルを変換せずに、推論時に回答を拒む頻度を減らすことを目指します。この実験的なモードには対応する方向ファイルが必要です。元の重みは変更しません。
 
 `binarius uncensor demo direction.bin`
 
 ### Translate
 
-ローカルエンジンで GGUF ファイルを直接提供します。
+Translate を使うと、GGUF ファイルを変換せずに Binarius で直接実行できます。ほかの形式を使えるかどうかはエンジンの対応状況によって異なり、処理速度も変わる場合があります。
 
 `binarius translate model.gguf`
 
 ### Flow
 
-Flow 対応サーバーで必要に応じて重みを読み込みます。実験的な機能です。
+Flow は必要な重みを Hugging Face から順次読み込むため、ダウンロードの完了を待たずにローカルで推論を始められます。実験的な機能で、最終的にファイル全体が転送される場合があります。
 
 `binarius flow hf://owner/repo/model.gguf`
 
 ### Constellation
 
-複数のマシンで分散推論を調整します。
+Constellation は 1 つのモデルを複数のマシンの GPU に分割して配置します。1 台のメモリには収まらない大きなモデルも実行できます。
 
 `binarius constellation constellation.json`
 
 ### Ressonance
 
-複数の推論サーバーを連携させます。実験的な機能です。
+Ressonance は、複数の利用者がモデルと GPU を持ち寄って推論を分担できるようにすることを目指します。実験版では設定済みのサーバーを連携させます。P2P での共有は今後対応する予定です。
 
 `binarius ressonance ressonance.json`
 
 ### Nitro
 
-対応するドラフトモデルを使って投機的デコードを行います。
+Nitro は複数のトークンを一度に提案する対応ドラフトモデルを使い、処理速度を優先します。速度と精度は条件によって変わります。
 
 `binarius nitro qwen4 draft.gguf --nitro 4`
 
 ### Self-destruct
 
-CLI 1.2 のプレビューです。削除せずにエイリアスのデータベースの場所と登録件数を確認します。
+Self-destruct では、削除を取り消せないという警告を確認してから、消去するローカルデータの種類を選べます。CLI 1.2 プレビュー版で削除できるのはエイリアスとその設定、保存済みのチャットだけです。モデルファイルは残ります。`--dry-run` では削除せずにエイリアスの件数を確認できます。
 
 `binarius self-destruct --dry-run`

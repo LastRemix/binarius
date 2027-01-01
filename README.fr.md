@@ -201,66 +201,68 @@ Ce résumé est indicatif. Consultez le contrat en anglais ou en espagnol et les
 
 ## Les fonctions de Binarius
 
-Aperçu. Les commandes nécessitent une version compatible et des fichiers locaux. La version stable peut ne pas inclure tous les modes.
+Pour ces exemples, utilisez la version préliminaire de la CLI 1.2. Procurez-vous séparément un moteur compatible et les fichiers nécessaires. Pour les coordinateurs Linux et Remix, choisissez vous-même la valeur de `BINARIUS_COORDINATOR_KEY` en local. Binarius ne délivre pas de clés. Remix se connecte uniquement à cette machine, par défaut à `127.0.0.1:8181`.
 
-Pour Remix et les coordinateurs Linux, définissez la variable d’environnement `BINARIUS_COORDINATOR_KEY`. Remix se connecte uniquement à `127.0.0.1`, par défaut à `127.0.0.1:8181`.
+[CLI 1.2 preview](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [CLI 1.1 stable](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0) · [Docs EN](https://binarius.ai/docs/#features) · [Docs ES](https://binarius.ai/docs/es/#features)
 
 ### Infinity
 
-[Aperçu de la CLI 1.2](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [CLI 1.1 stable](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+Infinity poursuit un objectif en suivant un plan persistant. Dans la version préliminaire de la CLI 1.2, vous pouvez vérifier et approuver le plan d’une tâche textuelle locale, puis reprendre le travail à partir du dernier état enregistré.
 
-Aperçu de Desktop. Lancez une tâche dans le chat, suivez le plan, vérifiez le résultat et reprenez le travail plus tard.
+`binarius infinity local "19 × 17?" --workdir ./task`
+
+[Infinity · EN / ES](https://github.com/LastRemix/binarius-cli/blob/main/docs/infinity.md)
 
 ### Looped
 
-Répétez un ensemble de couches sur un modèle compatible.
+Looped réutilise un bloc de couches pour traiter l’entrée plus en profondeur sans ajouter de paramètres. Chaque passage supplémentaire prend du temps.
 
 `binarius looped glm-5090 1:3:2`
 
 ### Remix
 
-Laissez le routeur choisir un modèle pour votre message.
+Avec Remix, plusieurs modèles élaborent un plan, rédigent une réponse commune et la vérifient ensemble. L’option `--route` sélectionne un seul modèle.
 
-`binarius remix "Hello" --route`
+`binarius remix "Hello"`
 
 ### Uncensor
 
-Appliquez un fichier de direction compatible au lancement du serveur.
+Uncensor vise à réduire les refus pendant l’inférence sans convertir le modèle. Ce mode expérimental nécessite un fichier de direction compatible et préserve les poids d’origine.
 
 `binarius uncensor demo direction.bin`
 
 ### Translate
 
-Servez un fichier GGUF directement avec le moteur local.
+Avec Translate, Binarius exécute directement les modèles GGUF sans les convertir. Les autres formats dépendent de la prise en charge par le moteur. La vitesse peut varier.
 
 `binarius translate model.gguf`
 
 ### Flow
 
-Chargez les poids à la demande sur un serveur compatible avec Flow. Expérimental.
+Flow charge les poids à la demande depuis Hugging Face pour lancer l’inférence locale sans attendre la fin du téléchargement. Ce mode expérimental peut transférer la totalité du fichier.
 
 `binarius flow hf://owner/repo/model.gguf`
 
 ### Constellation
 
-Coordonnez l’inférence sur plusieurs machines.
+Constellation répartit un même modèle entre les GPU de plusieurs machines. Vous pouvez ainsi utiliser des modèles trop volumineux pour la mémoire d’une seule machine.
 
 `binarius constellation constellation.json`
 
 ### Ressonance
 
-Coordonnez plusieurs serveurs d’inférence. Expérimental.
+Ressonance vise à permettre à plusieurs personnes de mettre en commun leurs modèles et leurs GPU pour l’inférence. Le mode expérimental coordonne les serveurs configurés. Le partage de pair à pair (P2P) est prévu.
 
 `binarius ressonance ressonance.json`
 
 ### Nitro
 
-Utilisez un modèle auxiliaire compatible pour le décodage spéculatif.
+Nitro privilégie la vitesse grâce à un modèle auxiliaire compatible qui propose plusieurs tokens à la fois. La vitesse et la précision peuvent varier.
 
 `binarius nitro qwen4 draft.gguf --nitro 4`
 
 ### Self-destruct
 
-Aperçu de la CLI 1.2. Consultez le chemin de la base des alias et le nombre d’entrées sans rien supprimer.
+Self-destruct vous avertit que la suppression est irréversible, puis vous laisse choisir les catégories de données locales à effacer. La version préliminaire de la CLI 1.2 ne supprime que les alias, leurs réglages et leurs conversations enregistrées. Les fichiers de modèles restent intacts. `--dry-run` compte les alias sans rien effacer.
 
 `binarius self-destruct --dry-run`

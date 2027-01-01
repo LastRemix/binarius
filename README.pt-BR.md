@@ -201,66 +201,68 @@ Resumo informativo. Consulte o contrato em inglês ou espanhol e as instruções
 
 ## Recursos do Binarius
 
-Prévia. Os comandos requerem uma versão compatível e arquivos locais. O instalador estável pode não incluir todos os modos.
+Use a prévia da CLI 1.2 para estes exemplos. Obtenha separadamente um motor compatível e os arquivos necessários. Para os coordenadores Linux e o Remix, você escolhe localmente o valor de `BINARIUS_COORDINATOR_KEY`. O Binarius não emite chaves. O Remix se conecta apenas a esta máquina e usa `127.0.0.1:8181` por padrão.
 
-Defina a variável de ambiente `BINARIUS_COORDINATOR_KEY` para o Remix e os coordenadores Linux. O Remix só se conecta a `127.0.0.1` e usa `127.0.0.1:8181` por padrão.
+[CLI 1.2 preview](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [CLI 1.1 stable](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0) · [Docs EN](https://binarius.ai/docs/#features) · [Docs ES](https://binarius.ai/docs/es/#features)
 
 ### Infinity
 
-[Prévia da CLI 1.2](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [CLI 1.1 estável](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+O Infinity trabalha de forma contínua para atingir um objetivo seguindo um plano persistente. Na prévia da CLI 1.2, você pode revisar e aprovar o plano de uma tarefa de texto local e retomar o trabalho a partir do progresso salvo.
 
-Prévia do Desktop. Inicie uma tarefa no chat, acompanhe o plano, confira o resultado e retome o trabalho depois.
+`binarius infinity local "19 × 17?" --workdir ./task`
+
+[Infinity · EN / ES](https://github.com/LastRemix/binarius-cli/blob/main/docs/infinity.md)
 
 ### Looped
 
-Repita um intervalo de camadas em um modelo compatível.
+O Looped reutiliza um bloco de camadas para processar a entrada com mais profundidade sem adicionar parâmetros. Cada passagem extra leva tempo.
 
 `binarius looped glm-5090 1:3:2`
 
 ### Remix
 
-Deixe o roteador escolher o modelo para sua mensagem.
+Com o Remix, vários modelos planejam, elaboram e revisam uma resposta em conjunto. A opção `--route` seleciona um único modelo.
 
-`binarius remix "Hello" --route`
+`binarius remix "Hello"`
 
 ### Uncensor
 
-Aplique um arquivo de direção compatível ao servir o modelo.
+O Uncensor busca reduzir as recusas durante a inferência sem converter o modelo. Esse modo experimental exige um arquivo de direção compatível e mantém os pesos originais intactos.
 
 `binarius uncensor demo direction.bin`
 
 ### Translate
 
-Sirva um arquivo GGUF diretamente com o motor local.
+Com o Translate, o Binarius executa modelos GGUF diretamente, sem conversão. Outros formatos dependem do suporte do motor. A velocidade pode variar.
 
 `binarius translate model.gguf`
 
 ### Flow
 
-Carregue os pesos sob demanda em um servidor compatível com Flow. Experimental.
+O Flow carrega os pesos sob demanda a partir do Hugging Face para iniciar a inferência local sem esperar o fim do download. Esse modo experimental pode transferir o arquivo inteiro.
 
 `binarius flow hf://owner/repo/model.gguf`
 
 ### Constellation
 
-Coordene a inferência entre máquinas.
+O Constellation divide um modelo entre GPUs de máquinas diferentes. Assim, você pode usar modelos maiores do que a memória de uma única máquina comporta.
 
 `binarius constellation constellation.json`
 
 ### Ressonance
 
-Coordene vários servidores de inferência. Experimental.
+O Ressonance tem como objetivo reunir modelos e GPUs de várias pessoas para que elas façam inferências em conjunto. O modo experimental coordena os servidores configurados. O compartilhamento direto entre pares (P2P) está nos planos.
 
 `binarius ressonance ressonance.json`
 
 ### Nitro
 
-Use um modelo auxiliar compatível para decodificação especulativa.
+O Nitro prioriza a velocidade com um modelo auxiliar compatível que propõe vários tokens de uma só vez. A velocidade e a precisão podem variar.
 
 `binarius nitro qwen4 draft.gguf --nitro 4`
 
 ### Self-destruct
 
-Prévia da CLI 1.2. Consulte o caminho do banco de aliases e o número de registros sem apagar nada.
+O Self-destruct avisa que a exclusão é irreversível e deixa você escolher quais categorias de dados locais apagar. A prévia da CLI 1.2 remove apenas os aliases, suas configurações e as conversas salvas. Os arquivos dos modelos ficam intactos. `--dry-run` conta os aliases sem apagar nada.
 
 `binarius self-destruct --dry-run`

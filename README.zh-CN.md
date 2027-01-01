@@ -201,66 +201,68 @@ curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
 
 ## Binarius 功能
 
-功能预览。命令需要兼容的版本和本地文件。稳定版可能不包含所有模式。
+请另行准备兼容的引擎和所需文件，并使用 CLI 1.2 预览版运行以下示例。请自行选定 Linux 协调器和 Remix 使用的密钥，并在本机将其设为环境变量 `BINARIUS_COORDINATOR_KEY` 的值。Binarius 不发放密钥。Remix 仅连接本机，默认地址为 `127.0.0.1:8181`。
 
-使用 Remix 和 Linux 协调器前，请设置环境变量 `BINARIUS_COORDINATOR_KEY`。Remix 只连接到 `127.0.0.1`，默认地址为 `127.0.0.1:8181`。
+[CLI 1.2 preview](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [CLI 1.1 stable](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0) · [Docs EN](https://binarius.ai/docs/#features) · [Docs ES](https://binarius.ai/docs/es/#features)
 
 ### Infinity
 
-[CLI 1.2 预览版](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [CLI 1.1 稳定版](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+Infinity 会保存计划，并按计划持续朝目标推进。在 CLI 1.2 预览版中，你可以在本地审阅并批准文本任务的计划，然后从已保存的进度继续。
 
-Desktop 预览。在聊天中启动任务、跟踪计划、检查结果，并从上次中断的地方继续工作。
+`binarius infinity local "19 × 17?" --workdir ./task`
+
+[Infinity · EN / ES](https://github.com/LastRemix/binarius-cli/blob/main/docs/infinity.md)
 
 ### Looped
 
-在兼容模型中重复指定范围的层。
+Looped 重复使用同一组网络层，在不增加参数量的情况下对输入进行更深入的处理。每多处理一轮都需要额外时间。
 
 `binarius looped glm-5090 1:3:2`
 
 ### Remix
 
-由路由器为消息选择模型。
+Remix 让多个模型共同制定计划、撰写一份回答并一起审阅。使用 `--route` 时只会选择一个模型。
 
-`binarius remix "Hello" --route`
+`binarius remix "Hello"`
 
 ### Uncensor
 
-提供模型服务时应用兼容的方向文件。
+Uncensor 旨在减少模型在推理时拒绝回答的情况，无需转换模型。这个实验模式需要兼容的方向文件，原始权重保持不变。
 
 `binarius uncensor demo direction.bin`
 
 ### Translate
 
-使用本地引擎直接提供 GGUF 文件服务。
+Translate 让你直接在 Binarius 上运行 GGUF 文件，无需转换。其他格式能否运行取决于引擎的支持情况，运行速度也可能有所不同。
 
 `binarius translate model.gguf`
 
 ### Flow
 
-在支持 Flow 的服务器上按需加载权重。实验性功能。
+Flow 按需从 Hugging Face 分批加载权重，无需等到整个文件下载完毕即可开始本地推理。这是一项实验性功能，使用过程中仍可能传输整个文件。
 
 `binarius flow hf://owner/repo/model.gguf`
 
 ### Constellation
 
-协调多台计算机上的分布式推理。
+Constellation 将同一个模型拆分到多台计算机的 GPU 上运行，即使单台计算机的内存不足以容纳整个模型，也能运行大型模型。
 
 `binarius constellation constellation.json`
 
 ### Ressonance
 
-协调多个推理服务器。实验性功能。
+Ressonance 旨在让多人共享模型和 GPU，共同完成推理任务。实验版可协调已配置的服务器，点对点（P2P）共享仍在计划中。
 
 `binarius ressonance ressonance.json`
 
 ### Nitro
 
-使用兼容的草稿模型进行推测解码。
+Nitro 优先考虑速度，使用兼容的草稿模型一次提出多个候选词元。速度和准确率可能因使用条件而异。
 
 `binarius nitro qwen4 draft.gguf --nitro 4`
 
 ### Self-destruct
 
-CLI 1.2 预览。查看别名数据库的路径和记录数，不会删除任何内容。
+Self-destruct 会先提醒你删除操作无法撤销，再让你选择要删除的本地数据类别。CLI 1.2 预览版只删除别名及其设置和已保存的聊天记录，保留模型文件。使用 `--dry-run` 只统计别名数量，不会删除任何数据。
 
 `binarius self-destruct --dry-run`

@@ -1,8 +1,16 @@
 # Linux coordinators
 
+**Constellation** · Run one model across GPUs on different computers. Splitting the work lets you use models that may be too large for a single machine.
+
+**Remix** · Bring several models together to plan, draft and review one answer. Use `--route` only when you want a single model to handle the request.
+
+**Ressonance** · Share inference with other people by combining models and GPU capacity. The experimental version coordinates servers you configure. Local and internet peer-to-peer sharing is planned.
+
+For Remix and the Linux coordinators, you choose a private value for `BINARIUS_COORDINATOR_KEY` on your own machine. Use the same value in the client and coordinator. Remix connects only to this computer, by default at `127.0.0.1:8181`. No account or subscription is required for this key.
+
 Run the local commands from the extracted package root.
 
-[Español](coordinators.es.md) · I verified automatic startup of the remote stage for GLM-5.3-Flash on two hosts with three GPUs (2 + 1). All six output tokens matched the manual CLI run. Cancellation during remote generation and physical link loss remain untested.
+[Español](coordinators.es.md) · We verified automatic startup of the remote stage for GLM-5.3-Flash on two hosts with three GPUs (2 + 1). All six output tokens matched the manual CLI run. Cancellation during remote generation and physical link loss remain untested.
 
 Use one mode per process on a trusted host with Linux, glibc 2.44 or newer and procfs. Keep both binaries in the same directory. Supply BINARIUS_COORDINATOR_KEY through the environment of the server and client. Do not put the key in the file or in command arguments. Only GET /health is public on loopback. Use Bearer or x-api-key for GET /v1/models and other API calls. Configuration belongs to the operator. The ordinary [single-model server](../README.md#local-startup) remains separate.
 
@@ -58,7 +66,7 @@ Save as ressonance.json. Supply MODEL_A_KEY and MODEL_B_KEY separately in the se
 ~~~sh
 printf 'Authorization: Bearer %s\n' "$BINARIUS_COORDINATOR_KEY" |
   curl -fsS -H @- -H 'Content-Type: application/json' \
-    -d '{"model":"remix-route","messages":[{"role":"user","content":"2+2"}]}' \
+    -d '{"model":"remix","messages":[{"role":"user","content":"2+2"}]}' \
     http://127.0.0.1:8181/v1/chat/completions
 ~~~
 

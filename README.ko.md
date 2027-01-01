@@ -201,66 +201,68 @@ curl -fsSN http://127.0.0.1:8080/v1/chat/completions \
 
 ## Binarius 기능
 
-미리 보기입니다. 명령어를 사용하려면 호환 버전과 로컬 파일이 필요합니다. 안정 버전에는 일부 모드가 없을 수 있습니다.
+호환되는 엔진과 필요한 파일을 별도로 준비하고 아래 예제에는 CLI 1.2 미리 보기 버전을 사용하세요. Linux 코디네이터와 Remix에 사용할 키는 직접 정해 로컬 환경 변수 `BINARIUS_COORDINATOR_KEY`에 설정하세요. Binarius는 키를 발급하지 않습니다. Remix는 이 컴퓨터에만 연결하며 기본 주소는 `127.0.0.1:8181`입니다.
 
-Remix와 Linux 코디네이터를 사용하려면 환경 변수 `BINARIUS_COORDINATOR_KEY`를 설정하세요. Remix는 `127.0.0.1`에만 연결하며 기본 주소는 `127.0.0.1:8181`입니다.
+[CLI 1.2 preview](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [CLI 1.1 stable](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0) · [Docs EN](https://binarius.ai/docs/#features) · [Docs ES](https://binarius.ai/docs/es/#features)
 
 ### Infinity
 
-[CLI 1.2 미리 보기](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [CLI 1.1 안정 버전](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+Infinity는 계획을 저장하고 그 계획에 따라 목표를 향해 작업을 이어 갑니다. CLI 1.2 미리 보기 버전에서는 로컬에서 텍스트 작업 계획을 검토하고 승인한 뒤 저장된 지점부터 작업을 재개할 수 있습니다.
 
-Desktop 미리 보기입니다. 채팅에서 작업을 시작하고 계획과 결과를 확인한 후 중단한 지점부터 다시 시작할 수 있습니다.
+`binarius infinity local "19 × 17?" --workdir ./task`
+
+[Infinity · EN / ES](https://github.com/LastRemix/binarius-cli/blob/main/docs/infinity.md)
 
 ### Looped
 
-호환 모델의 지정된 레이어 구간을 반복합니다.
+Looped는 같은 레이어 블록을 반복해서 사용해 매개변수를 늘리지 않고도 입력을 더 깊이 처리합니다. 반복할 때마다 시간이 더 걸립니다.
 
 `binarius looped glm-5090 1:3:2`
 
 ### Remix
 
-라우터가 메시지에 맞는 모델을 선택합니다.
+Remix에서는 여러 모델이 함께 계획을 세우고 하나의 답변을 작성한 뒤 검토합니다. `--route`를 지정하면 모델을 하나만 선택합니다.
 
-`binarius remix "Hello" --route`
+`binarius remix "Hello"`
 
 ### Uncensor
 
-모델을 제공할 때 호환되는 방향 파일을 적용합니다.
+Uncensor는 모델을 변환하지 않고 추론 시 답변 거부를 줄이는 것을 목표로 합니다. 이 실험 모드에는 호환되는 방향 파일이 필요하며 원본 가중치는 그대로 유지됩니다.
 
 `binarius uncensor demo direction.bin`
 
 ### Translate
 
-로컬 엔진으로 GGUF 파일을 직접 제공합니다.
+Translate를 사용하면 GGUF 파일을 변환 없이 Binarius에서 바로 실행할 수 있습니다. 다른 형식은 엔진이 지원하는 경우에만 사용할 수 있으며 처리 속도는 달라질 수 있습니다.
 
 `binarius translate model.gguf`
 
 ### Flow
 
-Flow 지원 서버에서 필요할 때 가중치를 불러옵니다. 실험 기능입니다.
+Flow는 필요할 때마다 Hugging Face에서 가중치를 불러와 다운로드가 끝나기 전에 로컬 추론을 시작할 수 있게 합니다. 실험 기능이며 사용 과정에서 파일 전체가 전송될 수도 있습니다.
 
 `binarius flow hf://owner/repo/model.gguf`
 
 ### Constellation
 
-여러 컴퓨터에서 분산 추론을 조정합니다.
+Constellation은 하나의 모델을 여러 컴퓨터의 GPU에 나누어 배치합니다. 한 대의 메모리에 들어가지 않는 큰 모델도 실행할 수 있습니다.
 
 `binarius constellation constellation.json`
 
 ### Ressonance
 
-여러 추론 서버를 조정합니다. 실험 기능입니다.
+Ressonance는 여러 사용자가 모델과 GPU를 공유해 추론 작업을 분담할 수 있도록 하는 것이 목표입니다. 실험 버전은 미리 설정한 서버들을 조율합니다. P2P 공유는 추후 지원할 예정입니다.
 
 `binarius ressonance ressonance.json`
 
 ### Nitro
 
-호환되는 초안 모델로 추측 디코딩을 수행합니다.
+Nitro는 여러 토큰을 한 번에 제안하는 호환 초안 모델을 사용해 속도를 우선합니다. 속도와 정확도는 달라질 수 있습니다.
 
 `binarius nitro qwen4 draft.gguf --nitro 4`
 
 ### Self-destruct
 
-CLI 1.2 미리 보기입니다. 삭제하지 않고 별칭 데이터베이스의 경로와 항목 수를 확인합니다.
+Self-destruct에서는 삭제를 되돌릴 수 없다는 경고를 확인한 뒤 삭제할 로컬 데이터의 종류를 선택할 수 있습니다. CLI 1.2 미리 보기 버전은 별칭과 관련 설정, 저장된 채팅만 삭제하며 모델 파일은 그대로 둡니다. `--dry-run`을 사용하면 삭제하지 않고 별칭 개수만 확인할 수 있습니다.
 
 `binarius self-destruct --dry-run`

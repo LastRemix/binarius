@@ -207,66 +207,68 @@ The [binary terms](BINARY-LICENSE.md) allow your own installations, backups and 
 
 ## Inside Binarius
 
-Feature preview. Commands require a compatible build and local files. The stable installer may not include every mode.
+Use the CLI 1.2 preview for these examples. The engine and compatible files are separate. For Remix and the Linux coordinators, you choose a private value for `BINARIUS_COORDINATOR_KEY` on your own machine. Use the same value in the client and coordinator. Remix connects only to this computer, by default at `127.0.0.1:8181`. No account or subscription is required for this key.
 
-Set `BINARIUS_COORDINATOR_KEY` in your environment for Remix and the Linux coordinators. Remix only connects to `127.0.0.1`, by default on `127.0.0.1:8181`.
+[CLI 1.2 preview](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [CLI 1.1 stable](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0) · [Docs EN](https://binarius.ai/docs/#features) · [Docs ES](https://binarius.ai/docs/es/#features)
 
 ### Infinity
 
-[CLI 1.2 preview](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [Stable CLI 1.1](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+Keep working toward a goal across sessions. Infinity follows a plan and saves progress so you can pick up where you left off. In the CLI 1.2 preview, start a local server and give Infinity a text task in a new folder with `--workdir`. Review the plan, approve it with `--start` and use `--resume` after an interruption. The same model reviews its answer. A blocked task needs your decision.
 
-Desktop preview. Start a task in chat, follow its plan and review the result. Resume where you left off.
+`binarius infinity local "19 × 17?" --workdir ./task`
+
+[Infinity · EN / ES](https://github.com/LastRemix/binarius-cli/blob/main/docs/infinity.md)
 
 ### Looped
 
-Repeat a range of layers on a compatible model.
+Give a model more passes to process the same input. Looped reuses a block of layers without adding parameters. Extra passes take time. On a compatible model, `1:3:2` sets the layer range and the number of passes. Choose the server’s -looped model ID to use it. Compare the result with the base model on the same question.
 
 `binarius looped glm-5090 1:3:2`
 
 ### Remix
 
-Let the router choose a model for your message.
+Bring several models together to plan, draft and review one answer. Use `--route` only when you want a single model to handle the request. Use the CLI 1.2 preview with Ressonance running on this computer. Configure separate models for the different roles. Set `BINARIUS_COORDINATOR_KEY` to the local value you chose. The client connects to `127.0.0.1:8181` by default.
 
-`binarius remix "Hello" --route`
+`binarius remix "Hello"`
 
 ### Uncensor
 
-Apply a compatible direction file when serving a model.
+Reduce refusals during inference without converting the model or rewriting its weights. This experimental mode needs a compatible direction file. Replace `direction.bin` with the file for your model. Select the -abliterated variant for a request or use the original model ID to return to normal behavior. The effect varies by model and request.
 
 `binarius uncensor demo direction.bin`
 
 ### Translate
 
-Serve a GGUF file directly with the local engine.
+Run supported GGUF models directly in Binarius. Skip the conversion step and keep the original files, even if generation runs a little slower. Point the engine at the GGUF file. For a split model, select the first part and keep the rest in the same folder. Other formats require a compatible reader. Translate works at the model file level.
 
 `binarius translate model.gguf`
 
 ### Flow
 
-Load weights on demand with a Flow-enabled server. Experimental.
+Experimental. Flow fetches weights from Hugging Face on demand so local inference can start before the entire model downloads. Replace owner, repo and the file name with a valid source. Keep a connection for uncached data. A run may transfer the whole file. Our cached test did not measure how soon a fresh download can generate its first token.
 
 `binarius flow hf://owner/repo/model.gguf`
 
 ### Constellation
 
-Coordinate inference across machines.
+Run one model across GPUs on different computers. Splitting the work lets you use models that may be too large for a single machine. On Linux, set your own `BINARIUS_COORDINATOR_KEY` and describe the GPUs and remote stage in `constellation.json`. We verified GLM-5.3-Flash on two computers with two GPUs on one and one on the other. Network speed affects performance.
 
 `binarius constellation constellation.json`
 
 ### Ressonance
 
-Coordinate multiple inference servers. Experimental.
+Share inference with other people by combining models and GPU capacity. The experimental version coordinates servers you configure. Local and internet peer-to-peer sharing is planned. On Linux, list trusted servers in `ressonance.json` and choose a local `BINARIUS_COORDINATOR_KEY`. The goal is to combine Remix collaboration with Constellation across machines. Automatic P2P discovery and pooling are not available in this release.
 
 `binarius ressonance ressonance.json`
 
 ### Nitro
 
-Use a compatible draft model for speculative decoding.
+Prioritize speed when generating text. A compatible draft model proposes several tokens at once for the main model to check. Check the trade-off between speed and accuracy. Use a compatible Qwen4 model and a DFlash2 draft in place of `draft.gguf`. With `--nitro`, 0 selects automatic mode and 1–7 cap the proposals per round. A higher limit does not guarantee faster answers.
 
 `binarius nitro qwen4 draft.gguf --nitro 4`
 
 ### Self-destruct
 
-CLI 1.2 preview. Inspect the alias registry and count without deleting anything.
+Choose which local data to erase. Review your selection before confirming. Deletion is irreversible. This CLI 1.2 preview example only counts aliases. Desktop lets you select chats, history, memories, downloaded models and settings. Web separates private browser data from installed models. In the CLI 1.2 preview, `--dry-run` only shows the registry and count. Confirming `ERASE` without that flag removes aliases, their settings and saved chats. Model files, separate task folders and exported copies remain.
 
 `binarius self-destruct --dry-run`

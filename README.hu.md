@@ -201,66 +201,68 @@ Ez tájékoztató összefoglaló. A teljes szerződés angolul és spanyolul ér
 
 ## A Binarius funkciói
 
-Előzetes. A parancsokhoz kompatibilis verzió és helyi fájlok szükségesek. A stabil telepítőből egyes módok hiányozhatnak.
+A példákhoz a CLI 1.2 előzetes verzióját használd. A kompatibilis motort és a szükséges fájlokat külön kell beszerezned. A Linux-koordinátorokhoz és a Remixhez te adod meg helyben a `BINARIUS_COORDINATOR_KEY` értékét. A Binarius nem ad ki kulcsokat. A Remix csak ehhez a géphez csatlakozik, alapértelmezés szerint a `127.0.0.1:8181` címen.
 
-A Remix és a Linux-koordinátorok használatához állítsd be a `BINARIUS_COORDINATOR_KEY` környezeti változót. A Remix csak a `127.0.0.1` címhez kapcsolódik, alapértelmezés szerint a `127.0.0.1:8181` címen.
+[CLI 1.2 preview](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [CLI 1.1 stable](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0) · [Docs EN](https://binarius.ai/docs/#features) · [Docs ES](https://binarius.ai/docs/es/#features)
 
 ### Infinity
 
-[CLI 1.2 előzetes](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [Stabil CLI 1.1](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+Az Infinity egy mentett terv alapján folyamatosan dolgozik a kitűzött cél elérésén. A CLI 1.2 előzetes verziójában átnézheted és jóváhagyhatod egy helyi szöveges feladat tervét, majd a mentett állapottól folytathatod a munkát.
 
-Desktop-előzetes. Indíts feladatot a csevegésben, kövesd a tervet, ellenőrizd az eredményt, majd folytasd a munkát.
+`binarius infinity local "19 × 17?" --workdir ./task`
+
+[Infinity · EN / ES](https://github.com/LastRemix/binarius-cli/blob/main/docs/infinity.md)
 
 ### Looped
 
-Ismételj meg egy rétegtartományt egy kompatibilis modellben.
+A Looped ugyanazt a rétegblokkot többször használja, így új paraméterek hozzáadása nélkül mélyebben dolgozza fel a bemenetet. Minden további feldolgozási kör időbe telik.
 
 `binarius looped glm-5090 1:3:2`
 
 ### Remix
 
-Bízd az üzenethez tartozó modell kiválasztását az útválasztóra.
+A Remix használatakor több modell együtt tervezi meg, dolgozza ki és ellenőrzi a közös választ. A `--route` kapcsolóval a Remix egyetlen modellt választ ki.
 
-`binarius remix "Hello" --route`
+`binarius remix "Hello"`
 
 ### Uncensor
 
-Alkalmazz kompatibilis irányfájlt a modell kiszolgálásakor.
+Az Uncensor célja, hogy a modell átalakítása nélkül csökkentse az elutasítások számát a következtetés során. A kísérleti módhoz kompatibilis irányfájl kell. Az eredeti súlyok változatlanok maradnak.
 
 `binarius uncensor demo direction.bin`
 
 ### Translate
 
-Szolgálj ki egy GGUF-fájlt közvetlenül a helyi motorral.
+A Translate segítségével a Binarius közvetlenül, átalakítás nélkül futtatja a GGUF-modelleket. Más formátumokhoz a motor támogatása szükséges. A sebesség változhat.
 
 `binarius translate model.gguf`
 
 ### Flow
 
-Töltsd be a súlyokat igény szerint egy Flow-kompatibilis kiszolgálón. Kísérleti funkció.
+A Flow a helyi következtetéshez szükség szerint tölti be a súlyokat a Hugging Face-ről, így nem kell megvárnod a teljes letöltést. Ez a kísérleti mód végül akár a teljes fájlt is letöltheti.
 
 `binarius flow hf://owner/repo/model.gguf`
 
 ### Constellation
 
-Hangold össze a következtetést több gépen.
+A Constellation egyetlen modellt oszt szét több gép GPU-i között. Így olyan nagy modelleket is futtathatsz, amelyek egy gép memóriájában nem férnének el.
 
 `binarius constellation constellation.json`
 
 ### Ressonance
 
-Hangolj össze több következtetési kiszolgálót. Kísérleti funkció.
+A Ressonance célja, hogy többen közösen használhassák modelljeiket és GPU-ikat a következtetéshez. A kísérleti mód a beállított kiszolgálókat hangolja össze. A gépek közötti közvetlen megosztás (P2P) még tervben van.
 
 `binarius ressonance ressonance.json`
 
 ### Nitro
 
-Használj kompatibilis segédmodellt a spekulatív dekódoláshoz.
+A Nitro a sebességet helyezi előtérbe. Egy kompatibilis segédmodell egyszerre több tokent javasol. A sebesség és a pontosság változhat.
 
 `binarius nitro qwen4 draft.gguf --nitro 4`
 
 ### Self-destruct
 
-A CLI 1.2 előzetese. Ellenőrizd az álnevek adatbázisát és a bejegyzések számát törlés nélkül.
+A Self-destruct figyelmeztet, hogy a törlés nem vonható vissza, majd kiválaszthatod a törlendő helyi adatok kategóriáit. A CLI 1.2 előzetes verziója csak az álneveket, a hozzájuk tartozó beállításokat és a mentett beszélgetéseket törli. A modellfájlok megmaradnak. A `--dry-run` törlés nélkül számolja meg az álneveket.
 
 `binarius self-destruct --dry-run`

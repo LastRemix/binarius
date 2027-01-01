@@ -201,66 +201,68 @@ Bu özet bilgi amaçlıdır. İngilizce ve İspanyolca sözleşmeye ve kitaplık
 
 ## Binarius özellikleri
 
-Önizleme. Komutlar uyumlu bir sürüm ve yerel dosyalar gerektirir. Kararlı sürüm tüm modları içermeyebilir.
+Uyumlu bir motoru ve gerekli dosyaları ayrıca edinin. Bu örnekler için CLI 1.2 önizlemesini kullanın. Linux koordinatörleri ve Remix için anahtarı kendiniz seçip yerel ortamda `BINARIUS_COORDINATOR_KEY` değişkenine atayın. Binarius anahtar vermez. Remix yalnızca bu bilgisayara bağlanır. Varsayılan adres `127.0.0.1:8181` olarak ayarlanmıştır.
 
-Remix ve Linux koordinatörleri için `BINARIUS_COORDINATOR_KEY` ortam değişkenini ayarlayın. Remix yalnızca `127.0.0.1` adresine bağlanır. Varsayılan adres `127.0.0.1:8181` olarak ayarlanmıştır.
+[CLI 1.2 preview](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [CLI 1.1 stable](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0) · [Docs EN](https://binarius.ai/docs/#features) · [Docs ES](https://binarius.ai/docs/es/#features)
 
 ### Infinity
 
-[CLI 1.2 önizleme](https://github.com/LastRemix/binarius-cli/releases/tag/v1.2.0-preview.1) · [Infinity](https://github.com/LastRemix/binarius-cli/blob/v1.2.0-preview.1/docs/infinity.md) · [Kararlı CLI 1.1](https://github.com/LastRemix/binarius-cli/releases/tag/v1.1.0)
+Infinity, kalıcı bir planı izleyerek bir hedefe ulaşmak için çalışmayı sürdürür. CLI 1.2 önizlemesinde metin görevinin planını yerel olarak inceleyip onaylayabilir, ardından kaydedilen noktadan devam edebilirsiniz.
 
-Desktop önizlemesi. Sohbette bir görev başlatın, planı izleyin, sonucu inceleyin ve kaldığınız yerden devam edin.
+`binarius infinity local "19 × 17?" --workdir ./task`
+
+[Infinity · EN / ES](https://github.com/LastRemix/binarius-cli/blob/main/docs/infinity.md)
 
 ### Looped
 
-Uyumlu bir modelde belirli bir katman aralığını tekrarlayın.
+Looped, aynı katman bloğunu tekrar kullanarak parametre sayısını artırmadan girdiyi daha derinlemesine işler. Her ek geçiş zaman alır.
 
 `binarius looped glm-5090 1:3:2`
 
 ### Remix
 
-Mesajınız için modeli yönlendirici seçsin.
+Remix ile birden fazla model birlikte plan yapar, tek bir yanıt hazırlar ve bu yanıtı gözden geçirir. `--route` seçeneği yalnızca bir model seçer.
 
-`binarius remix "Hello" --route`
+`binarius remix "Hello"`
 
 ### Uncensor
 
-Modeli sunarken uyumlu bir yön dosyası uygulayın.
+Uncensor, çıkarım sırasında modelin yanıt vermeyi reddetme sıklığını azaltmayı amaçlar. Modeli dönüştürmeniz gerekmez. Bu deneysel mod uyumlu bir yön dosyası gerektirir ve özgün ağırlıkları değiştirmez.
 
 `binarius uncensor demo direction.bin`
 
 ### Translate
 
-GGUF dosyasını doğrudan yerel motorla sunun.
+Translate, GGUF dosyalarını dönüştürmeden doğrudan Binarius üzerinde çalıştırır. Diğer biçimlerin kullanılabilmesi motorun desteğine bağlıdır. Hız değişebilir.
 
 `binarius translate model.gguf`
 
 ### Flow
 
-Flow uyumlu bir sunucuda ağırlıkları gerektiğinde yükleyin. Deneysel.
+Flow, ağırlıkları gerektiğinde Hugging Face üzerinden parça parça alır. Böylece dosyanın tamamının indirilmesini beklemeden yerel çıkarıma başlayabilirsiniz. Bu deneysel özellik kullanım sırasında dosyanın tamamını aktarabilir.
 
 `binarius flow hf://owner/repo/model.gguf`
 
 ### Constellation
 
-Çıkarımı birden fazla makinede koordine edin.
+Constellation, tek bir modeli farklı bilgisayarlardaki GPU’lara dağıtır. Böylece tek bir bilgisayarın belleğine sığmayan büyük modelleri de çalıştırabilirsiniz.
 
 `binarius constellation constellation.json`
 
 ### Ressonance
 
-Birden fazla çıkarım sunucusunu koordine edin. Deneysel.
+Ressonance, kullanıcıların modellerini ve GPU’larını paylaşarak çıkarım işini birlikte yürütmesini amaçlar. Deneysel sürüm, yapılandırılmış sunucuları koordine eder. Eşler arası paylaşım (P2P) ilerisi için planlanıyor.
 
 `binarius ressonance ressonance.json`
 
 ### Nitro
 
-Spekülatif kod çözme için uyumlu bir taslak model kullanın.
+Nitro, aynı anda birden fazla token öneren uyumlu bir taslak model kullanarak hıza öncelik verir. Hız ve doğruluk değişebilir.
 
 `binarius nitro qwen4 draft.gguf --nitro 4`
 
 ### Self-destruct
 
-CLI 1.2 önizlemesi. Takma ad veritabanının yolunu ve kayıt sayısını hiçbir şeyi silmeden inceleyin.
+Self-destruct, silme işleminin geri alınamayacağı uyarısını gösterdikten sonra hangi yerel veri türlerini sileceğinizi seçmenizi sağlar. CLI 1.2 önizlemesi yalnızca takma adları, bunların ayarlarını ve kayıtlı sohbetleri siler. Model dosyaları korunur. `--dry-run` hiçbir şeyi silmeden takma adları sayar.
 
 `binarius self-destruct --dry-run`

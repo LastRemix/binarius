@@ -1,8 +1,16 @@
 # Coordinadores en Linux
 
+Constellation reparte un mismo modelo entre las GPU de distintas computadoras. Así podés ejecutar modelos que quizá no entren en un solo equipo.
+
+Remix combina varios modelos para que planifiquen, redacten y revisen una misma respuesta. Usá `--route` solo si querés que se elija un único modelo.
+
+Ressonance busca compartir inferencia entre personas combinando modelos y capacidad de GPU. Hoy el modo experimental coordina servidores configurados. La conexión entre pares por red local o Internet está prevista.
+
+Para Remix y los coordinadores de Linux, vos elegís un valor privado para `BINARIUS_COORDINATOR_KEY` en tu equipo. Usá el mismo en el cliente y el coordinador. Remix se conecta solo a esta computadora, por defecto en `127.0.0.1:8181`. La clave no requiere cuenta ni suscripción.
+
 Ejecutá los comandos locales desde la raíz del paquete extraído.
 
-[English](coordinators.md) · Comprobé el arranque automático de la etapa remota de GLM-5.3-Flash en dos equipos con tres GPU (2 + 1). Los seis tokens de salida coincidieron con la ejecución manual por terminal. Quedan sin medir la cancelación durante la generación remota y el corte físico del enlace.
+[English](coordinators.md) · Comprobamos el arranque automático de la etapa remota de GLM-5.3-Flash en dos equipos con tres GPU (2 + 1). Los seis tokens de salida coincidieron con la ejecución manual por terminal. Quedan sin medir la cancelación durante la generación remota y el corte físico del enlace.
 
 Elegí un modo por proceso en un equipo de confianza con Linux, glibc 2.44 o posterior y procfs. Mantené los dos binarios juntos. Pasá BINARIUS_COORDINATOR_KEY por el entorno del servidor y del cliente. Evitá guardar la clave en archivos o argumentos. Solo GET /health es público en la interfaz local. Usá Bearer o x-api-key para GET /v1/models y el resto de la API. La configuración queda en manos del operador. El [servidor de un modelo](../LEEME.md#arranque-local) conserva su arranque habitual.
 
@@ -58,7 +66,7 @@ Guardá la configuración en ressonance.json. Definí MODEL_A_KEY y MODEL_B_KEY 
 ~~~sh
 printf 'Authorization: Bearer %s\n' "$BINARIUS_COORDINATOR_KEY" |
   curl -fsS -H @- -H 'Content-Type: application/json' \
-    -d '{"model":"remix-route","messages":[{"role":"user","content":"2+2"}]}' \
+    -d '{"model":"remix","messages":[{"role":"user","content":"2+2"}]}' \
     http://127.0.0.1:8181/v1/chat/completions
 ~~~
 
